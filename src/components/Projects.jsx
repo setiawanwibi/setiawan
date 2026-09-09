@@ -43,6 +43,21 @@ import griyaKostGambar10 from '../assets/projects/griyakost/griya10.png'
 import griyaKostGambar11 from '../assets/projects/griyakost/griya11.png'
 
 // ================================
+// KAJOE VILLA
+// ================================
+import kajoeVillaCover from '../assets/projects/kajoe-villa/villacover.png'
+import kajoeVilla1 from '../assets/projects/kajoe-villa/villa1.png'
+import kajoeVilla2 from '../assets/projects/kajoe-villa/villa2.png'
+import kajoeVilla4 from '../assets/projects/kajoe-villa/villa4.png'
+import kajoeVilla5 from '../assets/projects/kajoe-villa/villa5.png'
+import kajoeVilla6 from '../assets/projects/kajoe-villa/villa6.png'
+import kajoeVilla7 from '../assets/projects/kajoe-villa/villa7.png'
+import kajoeVilla8 from '../assets/projects/kajoe-villa/villa8.png'
+import kajoeVilla9 from '../assets/projects/kajoe-villa/villa9.png'
+import kajoeVilla10 from '../assets/projects/kajoe-villa/villa10.png'
+import kajoeVilla11 from '../assets/projects/kajoe-villa/villa11.png'
+
+// ================================
 // GO-LEARN
 // ================================
 import goLearnGambar1 from '../assets/projects/golearn/gambar1.png'
@@ -160,9 +175,11 @@ function Projects() {
         'https://github.com/setiawanwibi/sigap-pln',
     },
 
+
+    // ================================
     // PROJECT 03
-// GRIYA KOST
-// ================================
+    // GRIYA KOST
+    // ================================
     {
       id: 6,
       number: '03',
@@ -215,13 +232,65 @@ function Projects() {
         'https://drive.google.com/drive/folders/1SkUtSQwCgW8vudqVXYEPdTaAOyMoP_mP?usp=drive_link',
     },
 
+
     // ================================
-    // PROJECT 03
+    // PROJECT 04
+    // KAJOE VILLA
+    // ================================
+    {
+      id: 7,
+      number: '04',
+      category: 'Web Development',
+      systemName: 'KAJOE VILLA',
+      title: 'Luxury Hospitality Booking Experience',
+
+      cover: kajoeVillaCover,
+
+      images: [
+        kajoeVilla1,
+        kajoeVilla2,
+        kajoeVilla4,
+        kajoeVilla5,
+        kajoeVilla6,
+        kajoeVilla7,
+        kajoeVilla8,
+        kajoeVilla9,
+        kajoeVilla10,
+        kajoeVilla11,
+      ],
+
+      shortDescription:
+        'A premium villa booking experience designed for a fictional luxury retreat in Ubud, Bali, featuring immersive visuals, suite selection, availability search, and a multi-step booking flow.',
+
+      description:
+        'KAJOE VILLA is a fictional luxury hospitality website concept designed for a private villa retreat in Ubud, Bali. The project focuses on creating an immersive and intuitive booking experience through editorial-inspired visual design, structured villa information, multilingual content, suite selection, availability search, and a multi-step booking journey. The interface combines responsive layouts, subtle motion interactions, gallery exploration, and reusable components to create a polished hospitality experience across desktop and mobile devices.',
+
+      technologies: [
+        'React',
+        'Vite',
+        'JavaScript',
+        'Tailwind CSS',
+        'Framer Motion',
+      ],
+
+      role: 'Frontend Developer & UI/UX Designer',
+      year: '2026',
+
+      github:
+        'https://github.com/setiawanwibi/kajoe-villa',
+
+      webAccess:
+        'https://kajoe-villa.vercel.app/',
+    },
+
+
+    // ================================
+    // PROJECT 05
     // GO-LEARN
     // ================================
     {
       id: 3,
-      number: '04',
+      number: '05',
       category: 'Web Development',
       systemName: 'Golearn',
       title: 'Online Learning Platform',
@@ -264,16 +333,14 @@ function Projects() {
 
 
     // ================================
-    // PROJECT 04
+    // PROJECT 06
     // SAVORHOUSE
     // ================================
     {
       id: 4,
-      number: '05',
+      number: '06',
       category: 'UI/UX Design',
-
       systemName: 'Savorhouse',
-
       title: 'Restaurant Ordering Platform',
 
       cover: savorhouseCover,
@@ -309,16 +376,14 @@ function Projects() {
 
 
     // ================================
-    // PROJECT 05
+    // PROJECT 07
     // GADGETHUB
     // ================================
     {
       id: 5,
-      number: '06',
+      number: '07',
       category: 'UI/UX Design',
-
       systemName: 'GadgetHub',
-
       title: 'E-Commerce Platform',
 
       cover: gadgetHubCover,
@@ -574,7 +639,7 @@ function Projects() {
                     </div>
 
 
-                    {/* SYSTEM NAME - UI/UX */}
+                    {/* SYSTEM NAME */}
 
                     {project.systemName && (
 
@@ -663,7 +728,7 @@ function Projects() {
                     )}
 
 
-                    {/* LIVE WEB */}
+                    {/* LIVE WEB / DEMO */}
 
                     {project.demo && (
 
@@ -712,20 +777,56 @@ function Projects() {
 
                     )}
 
+
+                    {/* SYSTEM DEMO */}
+
                     {project.systemDemo && (
+
                       <a
                         href={project.systemDemo}
                         target="_blank"
                         rel="noopener noreferrer"
+
                         className="project-source-btn"
+
                         onClick={(event) =>
                           event.stopPropagation()
                         }
                       >
+
                         <FiExternalLink />
+
                         Demo System
+
                       </a>
+
                     )}
+
+
+                    {/* WEB ACCESS */}
+
+                    {project.webAccess && (
+
+                      <a
+                        href={project.webAccess}
+                        target="_blank"
+                        rel="noopener noreferrer"
+
+                        className="project-source-btn"
+
+                        onClick={(event) =>
+                          event.stopPropagation()
+                        }
+                      >
+
+                        <FiExternalLink />
+
+                        Web Access
+
+                      </a>
+
+                    )}
+
                   </div>
 
                 </motion.article>
@@ -1111,16 +1212,42 @@ function Projects() {
 
                 )}
 
+
                 {/* SYSTEM DEMO */}
+
                 {activeProject.systemDemo && (
+
                   <a
                     href={activeProject.systemDemo}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
+
                     <FiExternalLink />
+
                     Demo System
+
                   </a>
+
+                )}
+
+
+                {/* WEB ACCESS */}
+
+                {activeProject.webAccess && (
+
+                  <a
+                    href={activeProject.webAccess}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+
+                    <FiExternalLink />
+
+                    Web Access
+
+                  </a>
+
                 )}
 
               </div>
