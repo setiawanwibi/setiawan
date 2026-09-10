@@ -669,8 +669,8 @@ html.light .navbar-logo {
 .navbar-toggle {
   display: none;
 
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
 
   padding: 0;
 
@@ -772,174 +772,405 @@ html.light .navbar-logo {
 
 
 /* =========================================================
-   MOBILE SIDEBAR
+   MOBILE SIDEBAR — TRUE VIEWPORT CENTER
 ========================================================= */
 
 .mobile-sidebar {
-  position: fixed;
+  position: fixed !important;
 
-  top: 0;
-  right: 0;
+  top: 70px !important;
+  left: 50% !important;
+  right: auto !important;
 
-  width: min(360px, 86vw);
-  height: 100vh;
+  width: 100vw !important;
+  max-width: 100vw !important;
 
-  padding: 28px 24px;
+  margin: 0 !important;
+  padding: 0 !important;
 
-  background:
-    radial-gradient(
-      circle at 100% 0%,
-      rgba(37, 99, 235, 0.12),
-      transparent 35%
-    ),
-    #0b0f18;
+  box-sizing: border-box !important;
 
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-
-  transform: translateX(100%);
-
-  transition:
-    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-
-  z-index: 999;
+  z-index: 1100;
 
   display: flex;
+
   flex-direction: column;
+
+  align-items: center;
+
+  background:
+    linear-gradient(
+      180deg,
+      #0d121d 0%,
+      #0a0e17 100%
+    );
+
+  border: 0;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.055);
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 0;
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.18);
+
+  overflow: hidden;
+
+  /*
+    IMPORTANT:
+    X center tetap -50%.
+    Y animation hanya menggunakan wrapper
+    agar tidak mengganggu posisi horizontal.
+  */
+  transform:
+    translateX(-50%)
+    translateY(-10px);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    transform 0.26s ease,
+    opacity 0.2s ease,
+    visibility 0.2s ease;
 }
 
 .mobile-sidebar.open {
-  transform: translateX(0);
+  transform:
+    translateX(-50%)
+    translateY(0);
+
+  opacity: 1;
+
+  visibility: visible;
+
+  pointer-events: auto;
 }
 
 
 /* =========================================================
-   MOBILE SIDEBAR HEADER
+   SIDEBAR INNER CONTENT
+========================================================= */
+
+.mobile-sidebar-header,
+.mobile-sidebar-menu,
+.mobile-sidebar-bottom {
+  width: min(
+    calc(100vw - 40px),
+    560px
+  ) !important;
+
+  max-width: 560px !important;
+
+  margin-left: auto !important;
+  margin-right: auto !important;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
 ========================================================= */
 
 .mobile-sidebar-header {
+  height: 58px;
+
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
-
-  padding-bottom: 24px;
-
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.mobile-sidebar-header > span {
-  color: #facc15;
-
-  font-size: 11px;
-  font-weight: 700;
-
-  letter-spacing: 0.18em;
-}
-
-.mobile-sidebar-close {
-  width: 36px;
-  height: 36px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
 
   padding: 0;
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 9px;
-
-  background: rgba(255, 255, 255, 0.03);
-
-  color: #facc15;
-
-  font-size: 23px;
-  font-weight: 300;
-
-  cursor: pointer;
-
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease;
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.07);
 }
 
-.mobile-sidebar-close:hover {
-  background: rgba(250, 204, 21, 0.08);
+.mobile-sidebar-title {
+  display: flex;
 
-  border-color: rgba(250, 204, 21, 0.2);
+  align-items: center;
 
-  transform: rotate(90deg);
+  gap: 9px;
+}
+
+.mobile-sidebar-label {
+  color: #94a3b8;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  line-height: 1;
+}
+
+.mobile-sidebar-count {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-width: 24px;
+
+  height: 17px;
+
+  padding: 0 5px;
+
+  box-sizing: border-box;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 999px;
+
+  color: #64748b;
+
+  font-size: 8px;
+
+  font-weight: 600;
+
+  line-height: 1;
 }
 
 
 /* =========================================================
-   MOBILE SIDEBAR MENU
+   CLOSE
+========================================================= */
+
+.mobile-sidebar-close {
+  position: relative;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  margin: 0;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 8px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  color: #f8fafc;
+
+  cursor: pointer;
+
+  appearance: none;
+
+  -webkit-appearance: none;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.mobile-sidebar-close:hover {
+  background:
+    rgba(255, 255, 255, 0.075);
+
+  border-color:
+    rgba(255, 255, 255, 0.14);
+}
+
+.mobile-sidebar-close span {
+  position: absolute;
+
+  width: 13px;
+  height: 1px;
+
+  background: currentColor;
+}
+
+.mobile-sidebar-close span:first-child {
+  transform: rotate(45deg);
+}
+
+.mobile-sidebar-close span:last-child {
+  transform: rotate(-45deg);
+}
+
+
+/* =========================================================
+   NAVIGATION
 ========================================================= */
 
 .mobile-sidebar-menu {
   display: flex;
+
   flex-direction: column;
 
-  padding: 22px 0;
+  align-items: stretch;
+
+  margin-top: 10px !important;
+
+  padding: 0;
 }
+
+
+/* =========================================================
+   NAV ITEM
+========================================================= */
 
 .mobile-sidebar-menu a {
   position: relative;
 
-  display: flex;
+  width: 100%;
+
+  min-height: 48px;
+
+  display: grid;
+
+  grid-template-columns:
+    42px
+    minmax(0, 1fr)
+    28px;
+
   align-items: center;
 
-  gap: 16px;
+  box-sizing: border-box;
 
-  padding: 16px 8px;
+  padding: 0 14px;
 
-  color: #facc15;
+  margin: 0;
 
-  font-size: 16px;
+  border: 0;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  font-size: 14px;
+
   font-weight: 500;
+
+  line-height: 1;
 
   text-decoration: none;
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
-
   transition:
-    color 0.25s ease,
-    padding-left 0.3s ease,
-    background 0.25s ease;
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
 .mobile-sidebar-menu a:hover {
-  color: #fde047;
-  padding-left: 14px;
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  color: #f8fafc;
 }
 
 
-/* Number */
+/* =========================================================
+   NUMBER
+========================================================= */
 
-.mobile-sidebar-menu a > span {
-  min-width: 24px;
+.mobile-nav-number {
+  display: flex;
 
-  color: #64748b;
+  align-items: center;
 
-  font-size: 10px;
+  justify-content: flex-start;
+
+  color: #475569;
+
+  font-size: 9px;
+
   font-weight: 600;
 
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 
-  transition: color 0.25s ease;
+  line-height: 1;
 }
 
 
-/* Active mobile item */
+/* =========================================================
+   LABEL
+========================================================= */
+
+.mobile-nav-label {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  color: inherit;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.mobile-nav-arrow {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  color: #475569;
+
+  font-size: 14px;
+
+  line-height: 1;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.18s ease,
+    color 0.18s ease;
+}
+
+.mobile-sidebar-menu a:hover
+.mobile-nav-arrow {
+  opacity: 1;
+
+  color: #94a3b8;
+}
+
+
+/* =========================================================
+   ACTIVE
+========================================================= */
 
 .mobile-sidebar-menu a.active {
-  color: #facc15;
+  background:
+    rgba(59, 130, 246, 0.075);
 
-  background: rgba(250, 204, 21, 0.035);
-}
-
-.mobile-sidebar-menu a.active > span {
-  color: #facc15;
+  color: #ffffff;
 }
 
 .mobile-sidebar-menu a.active::before {
@@ -947,388 +1178,408 @@ html.light .navbar-logo {
 
   position: absolute;
 
-  left: -24px;
+  left: 0;
 
-  width: 3px;
-  height: 22px;
+  top: 50%;
 
-  border-radius: 0 999px 999px 0;
+  width: 2px;
+  height: 18px;
 
-  background: #facc15;
+  border-radius: 999px;
+
+  background:
+    #3b82f6;
+
+  transform:
+    translateY(-50%);
 
   box-shadow:
-    0 0 10px rgba(250, 204, 21, 0.35);
+    0 0 8px rgba(59, 130, 246, 0.28);
+}
+
+.mobile-sidebar-menu a.active
+.mobile-nav-number {
+  color: #60a5fa;
+}
+
+.mobile-sidebar-menu a.active
+.mobile-nav-arrow {
+  opacity: 1;
+
+  color: #60a5fa;
 }
 
 
 /* =========================================================
-   MOBILE SIDEBAR BOTTOM
+   BOTTOM
 ========================================================= */
 
 .mobile-sidebar-bottom {
-  margin-top: auto;
-
-  padding-top: 24px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-
   display: flex;
-  flex-direction: column;
 
-  gap: 10px;
-}
-
-.mobile-sidebar-bottom > span {
-  color: #64748b;
-
-  font-size: 11px;
-}
-
-.mobile-sidebar-bottom > a {
-  display: inline-flex;
   align-items: center;
+
   justify-content: space-between;
 
-  color: #facc15;
+  gap: 18px;
 
-  font-size: 15px;
+  margin-top: 10px !important;
+
+  padding:
+    15px 0 20px;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mobile-sidebar-bottom-label {
+  flex: 1;
+
+  color: #64748b;
+
+  font-size: 10px;
+
+  font-weight: 400;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.mobile-sidebar-bottom > a {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  min-width: 116px;
+
+  padding: 10px 14px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(96, 165, 250, 0.35);
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb 0%,
+      #3b82f6 48%,
+      #60a5fa 100%
+    );
+
+  color: #ffffff;
+
+  font-size: 10px;
+
   font-weight: 600;
+
+  line-height: 1;
 
   text-decoration: none;
 
+  box-shadow:
+    0 5px 16px rgba(37, 99, 235, 0.18);
+
   transition:
-    color 0.25s ease,
-    padding-left 0.25s ease;
+    filter 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .mobile-sidebar-bottom > a:hover {
-  color: #fde047;
-  padding-left: 4px;
+  filter: brightness(1.06);
+
+  box-shadow:
+    0 6px 19px rgba(37, 99, 235, 0.24);
+}
+
+.mobile-sidebar-bottom > a:active {
+  filter: brightness(0.97);
+}
+
+
+/* =========================================================
+   CTA SHINE
+========================================================= */
+
+.mobile-sidebar-bottom > a::before {
+  content: '';
+
+  position: absolute;
+
+  top: -50%;
+
+  left: -70%;
+
+  width: 35%;
+
+  height: 200%;
+
+  transform: rotate(20deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.48),
+      transparent
+    );
+
+  animation:
+    ctaShine 4s ease-in-out infinite;
+
+  pointer-events: none;
 }
 
 .mobile-sidebar-bottom > a > span {
-  font-size: 18px;
+  position: relative;
+
+  z-index: 2;
+}
+
+.mobile-sidebar-cta-arrow {
+  font-size: 14px;
+
+  line-height: 1;
+}
+
+@keyframes ctaShine {
+
+  0% {
+    left: -70%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  28% {
+    left: 130%;
+    opacity: 1;
+  }
+
+  30%,
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.mobile-sidebar-overlay {
+  position: fixed !important;
+
+  top: 70px !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+
+  width: 100vw !important;
+
+  z-index: 1050;
+
+  margin: 0 !important;
+
+  background:
+    rgba(0, 0, 0, 0.40);
+
+  backdrop-filter: blur(3px);
+
+  -webkit-backdrop-filter: blur(3px);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
 
   transition:
-    transform 0.25s ease;
+    opacity 0.22s ease,
+    visibility 0.22s ease;
 }
 
-.mobile-sidebar-bottom > a:hover > span {
-  transform: translate(3px, -3px);
-}
+.mobile-sidebar-overlay.show {
+  opacity: 1;
 
+  visibility: visible;
 
-/* =========================================================
-   LIGHT MODE — NAVBAR
-========================================================= */
-
-html.light .navbar {
-  background: rgba(255, 255, 255, 0.82);
-
-  border-bottom-color: rgba(15, 23, 42, 0.08);
-
-  box-shadow:
-    0 4px 20px rgba(15, 23, 42, 0.035);
+  pointer-events: auto;
 }
 
 
 /* =========================================================
-   LIGHT MODE — MENU
-========================================================= */
-
-html.light .navbar-menu a {
-  color: #facc15;
-}
-
-html.light .navbar-menu a:hover {
-  color: #eab308;
-}
-
-html.light .navbar-menu a.active {
-  color: #eab308;
-}
-
-
-/* Active indicator */
-
-html.light .navbar-menu a::after {
-  background: #facc15;
-
-  box-shadow:
-    0 0 8px rgba(250, 204, 21, 0.3);
-}
-
-
-/* =========================================================
-   LIGHT MODE — THEME TOGGLE
-========================================================= */
-
-html.light .theme-toggle {
-  border-color: #e2e8f0;
-
-  background: #ffffff;
-
-  color: #020202;
-}
-
-html.light .theme-toggle:hover {
-  border-color: rgba(234, 179, 8, 0.3);
-
-  background: #fefce8;
-
-  color: #ca8a04;
-
-  box-shadow:
-    0 8px 20px rgba(234, 179, 8, 0.08);
-}
-
-
-/* =========================================================
-   LIGHT MODE — MOBILE BUTTON
-========================================================= */
-
-html.light .navbar-toggle {
-  border-color: #e2e8f0;
-
-  background: #ffffff;
-
-  color: #eab308;
-}
-
-html.light .navbar-toggle:hover {
-  border-color: rgba(234, 179, 8, 0.3);
-
-  background: #fefce8;
-
-  color: #ca8a04;
-}
-
-
-/* =========================================================
-   LIGHT MODE — MOBILE SIDEBAR
+   LIGHT MODE
 ========================================================= */
 
 html.light .mobile-sidebar {
   background:
-    radial-gradient(
-      circle at 100% 0%,
-      rgba(37, 99, 235, 0.07),
-      transparent 35%
-    ),
-    #ffffff;
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fafcff 100%
+    );
 
-  border-left-color: #e2e8f0;
+  border-top-color:
+    rgba(15, 23, 42, 0.055);
+
+  border-bottom-color:
+    #e2e8f0;
 
   box-shadow:
-    -20px 0 50px rgba(15, 23, 42, 0.08);
+    0 18px 40px rgba(15, 23, 42, 0.08);
 }
 
 html.light .mobile-sidebar-header {
-  border-bottom-color: #e2e8f0;
+  border-bottom-color:
+    #e2e8f0;
 }
 
-html.light .mobile-sidebar-header > span {
-  color: #eab308;
+html.light .mobile-sidebar-label {
+  color:
+    #64748b;
+}
+
+html.light .mobile-sidebar-count {
+  border-color:
+    #e2e8f0;
+
+  color:
+    #94a3b8;
 }
 
 html.light .mobile-sidebar-close {
-  border-color: #e2e8f0;
+  border-color:
+    #e2e8f0;
 
-  background: #f8fafc;
-
-  color: #eab308;
-}
-
-html.light .mobile-sidebar-close:hover {
-  background: #fefce8;
-
-  border-color: rgba(234, 179, 8, 0.3);
-}
-
-
-/* =========================================================
-   LIGHT MODE — MOBILE MENU
-========================================================= */
-
-html.light .mobile-sidebar-menu a {
-  color: #eab308;
-
-  border-bottom-color: #f1f5f9;
-}
-
-html.light .mobile-sidebar-menu a:hover {
-  color: #ca8a04;
-
-  background: #fefce8;
-}
-
-html.light .mobile-sidebar-menu a > span {
-  color: #94a3b8;
-}
-
-
-/* Active mobile menu */
-
-html.light .mobile-sidebar-menu a.active {
-  color: #eab308;
-
-  background: #fefce8;
-}
-
-html.light .mobile-sidebar-menu a.active > span {
-  color: #eab308;
-}
-
-html.light .mobile-sidebar-menu a.active::before {
-  background: #facc15;
-
-  box-shadow:
-    0 0 10px rgba(250, 204, 21, 0.25);
-}
-
-
-/* =========================================================
-   LIGHT MODE — MOBILE SIDEBAR BOTTOM
-========================================================= */
-
-html.light .mobile-sidebar-bottom {
-  border-top-color: #e2e8f0;
-}
-
-html.light .mobile-sidebar-bottom > span {
-  color: #94a3b8;
-}
-
-html.light .mobile-sidebar-bottom > a {
-  color: #eab308;
-}
-
-html.light .mobile-sidebar-bottom > a:hover {
-  color: #ca8a04;
-}
-
-
-/* =========================================================
-   LIGHT MODE — SIDEBAR
-========================================================= */
-
-html.light .mobile-sidebar {
   background:
-    radial-gradient(
-      circle at 100% 0%,
-      rgba(37, 99, 235, 0.07),
-      transparent 35%
-    ),
-    #ffffff;
+    #f8fafc;
 
-  border-left-color: #e2e8f0;
-
-  box-shadow:
-    -20px 0 50px rgba(15, 23, 42, 0.08);
-}
-
-html.light .mobile-sidebar-header {
-  border-bottom-color: #e2e8f0;
-}
-
-html.light .mobile-sidebar-header > span {
-  color: #eab308;
-}
-
-html.light .mobile-sidebar-close {
-  border-color: #e2e8f0;
-
-  background: #f8fafc;
-
-  color: #eab308;
+  color:
+    #334155;
 }
 
 html.light .mobile-sidebar-close:hover {
-  background: #fefce8;
+  background:
+    #f1f5f9;
 
-  border-color: rgba(234, 179, 8, 0.3);
+  border-color:
+    #cbd5e1;
 }
 
 html.light .mobile-sidebar-menu a {
-  color: #eab308;
-
-  border-bottom-color: #f1f5f9;
+  color:
+    #475569;
 }
 
 html.light .mobile-sidebar-menu a:hover {
-  color: #ca8a04;
+  background:
+    #f8fafc;
 
-  background: #fefce8;
+  color:
+    #0f172a;
 }
 
-html.light .mobile-sidebar-menu a > span {
-  color: #94a3b8;
+html.light .mobile-nav-number {
+  color:
+    #94a3b8;
+}
+
+html.light .mobile-nav-arrow {
+  color:
+    #94a3b8;
 }
 
 html.light .mobile-sidebar-menu a.active {
-  color: #eab308;
+  color:
+    #1d4ed8;
 
-  background: #fefce8;
-}
-
-html.light .mobile-sidebar-menu a.active > span {
-  color: #eab308;
+  background:
+    rgba(59, 130, 246, 0.07);
 }
 
 html.light .mobile-sidebar-menu a.active::before {
-  background: #facc15;
+  background:
+    #3b82f6;
 
   box-shadow:
-    0 0 10px rgba(250, 204, 21, 0.25);
+    0 0 8px rgba(59, 130, 246, 0.20);
+}
+
+html.light .mobile-sidebar-menu a.active
+.mobile-nav-number {
+  color:
+    #2563eb;
+}
+
+html.light .mobile-sidebar-menu a.active
+.mobile-nav-arrow {
+  color:
+    #2563eb;
 }
 
 html.light .mobile-sidebar-bottom {
-  border-top-color: #e2e8f0;
+  border-top-color:
+    #e2e8f0;
 }
 
-html.light .mobile-sidebar-bottom > span {
-  color: #94a3b8;
-}
-
-html.light .mobile-sidebar-bottom > a {
-  color: #eab308;
-}
-
-html.light .mobile-sidebar-bottom > a:hover {
-  color: #ca8a04;
+html.light .mobile-sidebar-bottom-label {
+  color:
+    #94a3b8;
 }
 
 
 /* =========================================================
-   RESPONSIVE — TABLET
+   TABLET
 ========================================================= */
 
 @media (max-width: 900px) {
-  .navbar-menu {
-    gap: 22px;
-  }
 
-  .navbar-menu a {
-    font-size: 11px;
-  }
-
-  .navbar-logo {
-    font-size: 18px;
-  }
-}
-
-
-/* =========================================================
-   RESPONSIVE — MOBILE
-========================================================= */
-
-@media (max-width: 760px) {
   .navbar {
     height: 70px;
   }
 
-  .navbar-logo {
-    font-size: 17px;
+  .mobile-sidebar {
+    top: 70px !important;
+  }
+
+  .mobile-sidebar-header,
+  .mobile-sidebar-menu,
+  .mobile-sidebar-bottom {
+    width: calc(100vw - 48px) !important;
+
+    max-width: 560px !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+
+  .navbar {
+    height: 70px;
   }
 
   .navbar-menu {
@@ -1339,13 +1590,58 @@ html.light .mobile-sidebar-bottom > a:hover {
     display: flex;
   }
 
+  .navbar-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+  }
+
   .theme-toggle {
     width: 38px;
     height: 38px;
   }
 
-  .navbar-actions {
-    gap: 8px;
+  .mobile-sidebar {
+    top: 70px !important;
+
+    width: 100vw !important;
+
+    max-width: 100vw !important;
+  }
+
+  .mobile-sidebar-header,
+  .mobile-sidebar-menu,
+  .mobile-sidebar-bottom {
+    width: calc(100vw - 40px) !important;
+
+    max-width: 560px !important;
+  }
+
+  .mobile-sidebar-header {
+    height: 56px;
+  }
+
+  .mobile-sidebar-menu {
+    margin-top: 9px !important;
+  }
+
+  .mobile-sidebar-menu a {
+    min-height: 48px;
+  }
+
+  .mobile-sidebar-bottom {
+    margin-top: 9px !important;
+
+    padding:
+      14px 0 18px;
+  }
+
+  .mobile-sidebar-overlay {
+    top: 70px !important;
+
+    width: 100vw !important;
   }
 }
 
@@ -1355,18 +1651,72 @@ html.light .mobile-sidebar-bottom > a:hover {
 ========================================================= */
 
 @media (max-width: 480px) {
+
+  .navbar-container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
   .navbar-logo {
     max-width: 210px;
 
     font-size: 15px;
 
     white-space: nowrap;
+
     overflow: hidden;
+
     text-overflow: ellipsis;
   }
 
-  .mobile-sidebar {
-    width: min(330px, 88vw);
+  .mobile-sidebar-header,
+  .mobile-sidebar-menu,
+  .mobile-sidebar-bottom {
+    width: calc(100vw - 32px) !important;
+
+    max-width: 560px !important;
+  }
+
+  .mobile-sidebar-header {
+    height: 54px;
+  }
+
+  .mobile-sidebar-menu {
+    margin-top: 8px !important;
+  }
+
+  .mobile-sidebar-menu a {
+    min-height: 47px;
+
+    grid-template-columns:
+      34px
+      minmax(0, 1fr)
+      24px;
+
+    padding:
+      0 10px;
+  }
+
+  .mobile-nav-label {
+    font-size: 14px;
+  }
+
+  .mobile-sidebar-bottom {
+    gap: 12px;
+
+    padding:
+      13px 0 17px;
+  }
+
+  .mobile-sidebar-bottom-label {
+    max-width: 145px;
+  }
+
+  .mobile-sidebar-bottom > a {
+    min-width: 108px;
+
+    padding:
+      9px 11px;
   }
 }
 
@@ -1376,289 +1726,319 @@ html.light .mobile-sidebar-bottom > a:hover {
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .navbar-logo {
-    animation: none;
-  }
 
-  .navbar-menu a,
-  .navbar-menu a::after,
-  .theme-toggle,
-  .navbar-toggle,
-  .navbar-toggle span,
   .mobile-sidebar,
   .mobile-sidebar-overlay,
   .mobile-sidebar-menu a,
-  .mobile-sidebar-close {
+  .mobile-sidebar-close,
+  .mobile-sidebar-bottom > a {
     transition: none;
   }
-}
-/* ================================
-   SIDEBAR
-================================ */
 
-.mobile-sidebar {
-  position: fixed;
-
-  top: 0;
-  right: 0;
-
-  width: min(390px, 88vw);
-  height: 100vh;
-
-  z-index: 1100;
-
-  display: flex;
-  flex-direction: column;
-
-  padding: 28px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(15, 20, 32, 0.98),
-      rgba(8, 11, 20, 0.99)
-    );
-
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-
-  box-shadow:
-    -20px 0 60px rgba(0, 0, 0, 0.35);
-
-  transform: translateX(100%);
-
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mobile-sidebar.open {
-  transform: translateX(0);
+  .mobile-sidebar-bottom > a::before {
+    animation: none;
+  }
 }
 
 
-/* ================================
-   SIDEBAR OVERLAY
-================================ */
+/* =========================================================
+   NUMBER
+========================================================= */
 
-.mobile-sidebar-overlay {
-  position: fixed;
-
-  inset: 0;
-
-  z-index: 1050;
-
-  background: rgba(0, 0, 0, 0.55);
-
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-
-  opacity: 0;
-
-  visibility: hidden;
-
-  transition:
-    opacity 0.35s ease,
-    visibility 0.35s ease;
-}
-
-.mobile-sidebar-overlay.show {
-  opacity: 1;
-  visibility: visible;
-}
-
-
-/* ================================
-   SIDEBAR HEADER
-================================ */
-
-.mobile-sidebar-header {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  padding-bottom: 25px;
-
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.mobile-sidebar-header > span {
-  color: #64748b;
-
-  font-size: 10px;
-
-  font-weight: 700;
-
-  letter-spacing: 0.18em;
-}
-
-
-.mobile-sidebar-close {
-  width: 38px;
-  height: 38px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  border-radius: 9px;
-
-  background: rgba(255, 255, 255, 0.03);
-
-  color: #f8fafc;
-
-  font-size: 25px;
-  font-weight: 300;
-
-  line-height: 1;
-
-  cursor: pointer;
-
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease;
-}
-
-.mobile-sidebar-close:hover {
-  background: rgba(255, 255, 255, 0.08);
-
-  transform: rotate(90deg);
-}
-
-
-/* ================================
-   SIDEBAR MENU
-================================ */
-
-.mobile-sidebar-menu {
-  display: flex;
-
-  flex-direction: column;
-
-  margin-top: 25px;
-}
-
-
-.mobile-sidebar-menu a {
-  position: relative;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 18px;
-
-  padding: 17px 0;
-
-  color: #94a3b8;
-
-  font-size: 16px;
-
-  font-weight: 500;
-
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-
-  transition:
-    color 0.25s ease,
-    padding-left 0.25s ease;
-}
-
-
-.mobile-sidebar-menu a span {
-  width: 22px;
-
+.mobile-nav-number {
   color: #475569;
 
   font-size: 9px;
 
   font-weight: 600;
 
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 
   transition:
     color 0.25s ease;
 }
 
 
-.mobile-sidebar-menu a:hover {
-  color: #f8fafc;
+/* =========================================================
+   LABEL
+========================================================= */
 
-  padding-left: 7px;
+.mobile-nav-label {
+  font-size: 14px;
+
+  font-weight: 500;
+
+  letter-spacing: -0.01em;
+
+  transition:
+    transform 0.25s ease;
 }
 
 
-.mobile-sidebar-menu a:hover span {
-  color: #3b82f6;
+/* =========================================================
+   ARROW
+========================================================= */
+
+.mobile-nav-arrow {
+  justify-self: end;
+
+  color: #475569;
+
+  font-size: 15px;
+
+  opacity: 0;
+
+  transform:
+    translate(-5px, 5px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    color 0.25s ease;
 }
 
 
-/* ================================
-   SIDEBAR BOTTOM
-================================ */
+.mobile-sidebar-menu a:hover .mobile-nav-arrow {
+  opacity: 1;
+
+  color: #94a3b8;
+
+  transform:
+    translate(0, 0);
+}
+
+
+/* =========================================================
+   ACTIVE NAV
+========================================================= */
+
+.mobile-sidebar-menu a.active {
+  background:
+    rgba(255, 255, 255, 0.07);
+
+  color: #ffffff;
+}
+
+
+.mobile-sidebar-menu a.active::before {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+
+  width: 2px;
+  height: 20px;
+
+  border-radius: 999px;
+
+  background: currentColor;
+}
+
+
+.mobile-sidebar-menu a.active .mobile-nav-number {
+  color: #cbd5e1;
+}
+
+
+.mobile-sidebar-menu a.active .mobile-nav-arrow {
+  opacity: 1;
+
+  color: #cbd5e1;
+
+  transform:
+    translate(0, 0);
+}
+
+
+/* =========================================================
+   BOTTOM CTA
+========================================================= */
 
 .mobile-sidebar-bottom {
-  margin-top: auto;
-
-  padding-top: 25px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-
-.mobile-sidebar-bottom > span {
-  display: block;
-
-  margin-bottom: 12px;
-
-  color: #64748b;
-
-  font-size: 11px;
-}
-
-
-.mobile-sidebar-bottom a {
   display: flex;
 
   align-items: center;
 
   justify-content: space-between;
 
-  padding: 14px 16px;
+  gap: 20px;
 
-  border-radius: 10px;
+  margin-top: 16px;
 
-  background: #f8fafc;
+  padding-top: 18px;
 
-  color: #0b1020;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
 
-  font-size: 12px;
 
-  font-weight: 700;
+.mobile-sidebar-bottom-label {
+  color: #64748b;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   GET IN TOUCH BUTTON
+========================================================= */
+
+.mobile-sidebar-bottom a {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  min-width: 118px;
+
+  padding: 10px 14px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(96, 165, 250, 0.35);
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb 0%,
+      #3b82f6 45%,
+      #60a5fa 100%
+    );
+
+  color: #ffffff;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 6px 20px rgba(37, 99, 235, 0.22);
 
   transition:
-    transform 0.25s ease,
-    background 0.25s ease;
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+
+/* =========================================================
+   SHINE / GLINT
+========================================================= */
+
+.mobile-sidebar-bottom a::before {
+  content: '';
+
+  position: absolute;
+
+  top: -40%;
+  left: -70%;
+
+  width: 38%;
+  height: 180%;
+
+  transform: rotate(20deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.5),
+      transparent
+    );
+
+  filter: blur(1px);
+
+  animation:
+    ctaShine 3.8s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CTA CONTENT
+========================================================= */
+
+.mobile-sidebar-bottom a > span {
+  position: relative;
+
+  z-index: 2;
+}
+
+
+.mobile-sidebar-cta-arrow {
+  font-size: 14px;
+
+  line-height: 1;
+
+  transition: opacity 0.2s ease;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
 
 .mobile-sidebar-bottom a:hover {
-  transform: translateY(-2px);
+  filter: brightness(1.08);
 
-  background: #ffffff;
+  box-shadow:
+    0 7px 24px rgba(37, 99, 235, 0.30);
 }
 
 
-.mobile-sidebar-bottom a span {
-  font-size: 17px;
+/* =========================================================
+   PRESS / CLICK
+   — intentionally subtle
+========================================================= */
+
+.mobile-sidebar-bottom a:active {
+  filter: brightness(0.96);
 }
 
 
-/* ================================
+/* =========================================================
+   SHINE ANIMATION
+========================================================= */
+
+@keyframes ctaShine {
+
+  0% {
+    left: -70%;
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  30% {
+    left: 130%;
+    opacity: 1;
+  }
+
+  31%,
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
+
+}
+
+
+/* =========================================================
    MOBILE BREAKPOINT
-================================ */
+========================================================= */
 
 @media (max-width: 900px) {
 
@@ -1701,6 +2081,7 @@ html.light .mobile-sidebar-bottom > a:hover {
 
   .theme-toggle {
     width: 38px;
+
     height: 38px;
   }
 
@@ -1709,12 +2090,52 @@ html.light .mobile-sidebar-bottom > a:hover {
     display: flex;
   }
 
+
+  /* =================================
+     TOP MOBILE MENU
+  ================================= */
+
+  .mobile-sidebar {
+    top: 76px;
+
+    width: min(
+      720px,
+      calc(100vw - 28px)
+    );
+  }
+
 }
 
 
-/* ================================
+/* =========================================================
    SMALL MOBILE
-================================ */
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .mobile-sidebar-bottom {
+    gap: 12px;
+  }
+
+
+  .mobile-sidebar-bottom-label {
+    max-width: 150px;
+  }
+
+
+  .mobile-sidebar-bottom a {
+    min-width: 112px;
+
+    padding:
+      10px 12px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
 
 @media (max-width: 480px) {
 
@@ -1727,14 +2148,50 @@ html.light .mobile-sidebar-bottom > a:hover {
 
   .navbar-container {
     padding-left: 18px;
+
     padding-right: 18px;
   }
 
 
   .mobile-sidebar {
-    width: 88vw;
+    top: 72px;
 
-    padding: 24px;
+    width: calc(100vw - 24px);
+
+    padding: 18px;
+
+    border-radius: 16px;
+  }
+
+
+  .mobile-sidebar-menu {
+    margin-top: 10px;
+  }
+
+
+  .mobile-sidebar-menu a {
+    min-height: 51px;
+
+    grid-template-columns:
+      30px 1fr 20px;
+
+    padding:
+      0 9px;
+  }
+
+
+  .mobile-nav-label {
+    font-size: 14px;
+  }
+
+
+  .mobile-sidebar-bottom {
+    gap: 10px;
+  }
+
+
+  .mobile-sidebar-bottom-label {
+    max-width: 150px;
   }
 
 }
@@ -9343,6 +9800,18 @@ html.light {
    LIGHT MODE - NAVBAR
 ================================ */
 
+html.light .navbar-toggle {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #000000;
+}
+
+html.light .navbar-toggle:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #000000;
+}
+
 html.light .navbar {
   background: rgba(248, 250, 252, 0.82);
 
@@ -9369,7 +9838,7 @@ html.light .theme-toggle {
 
   background: rgba(255, 255, 255, 0.75);
 
-  color: #475569;
+  color: #111827;
 }
 
 html.light .theme-toggle:hover {

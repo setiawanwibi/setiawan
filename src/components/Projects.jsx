@@ -43,6 +43,19 @@ import griyaKostGambar10 from '../assets/projects/griyakost/griya10.png'
 import griyaKostGambar11 from '../assets/projects/griyakost/griya11.png'
 
 // ================================
+// KALIST
+// ================================
+import kalistCover from '../assets/projects/kalist/kalistcover.png'
+import kalist1 from '../assets/projects/kalist/kalist1.png'
+import kalist2 from '../assets/projects/kalist/kalist2.png'
+import kalist3 from '../assets/projects/kalist/kalist3.png'
+import kalist4 from '../assets/projects/kalist/kalist4.png'
+import kalist5 from '../assets/projects/kalist/kalist5.png'
+import kalist6 from '../assets/projects/kalist/kalist6.png'
+import kalist7 from '../assets/projects/kalist/kalist7.png'
+import kalist8 from '../assets/projects/kalist/kalist8.png'
+
+// ================================
 // KAJOE VILLA
 // ================================
 import kajoeVillaCover from '../assets/projects/kajoe-villa/villacover.png'
@@ -235,11 +248,61 @@ function Projects() {
 
     // ================================
     // PROJECT 04
+    // KALIST
+    // ================================
+    {
+      id: 8,
+      number: '04',
+      category: 'Web Development',
+      systemName: 'KALIST',
+      title: 'Productivity & Watchlist Web App',
+
+      cover: kalistCover,
+
+      images: [
+        kalist1,
+        kalist2,
+        kalist3,
+        kalist4,
+        kalist5,
+        kalist6,
+        kalist7,
+        kalist8,
+      ],
+
+      shortDescription:
+        'A personal productivity and media management web application that combines daily task management with movie and TV show watchlists.',
+
+      description:
+        'KALIST is a personal productivity and media management web application designed to combine daily task management and movie or TV show watchlists in one focused interface. The application provides dedicated features for daily planning, task organization, content discovery, watchlist management, and personalized settings. The interface was designed with a clean and responsive approach for desktop and mobile devices, including light and dark theme support, responsive navigation, reusable components, and a focused user experience.',
+
+      technologies: [
+        'React.js',
+        'Vite',
+        'JavaScript',
+        'React Router',
+        'Context API',
+        'CSS',
+        'Lucide React',
+      ],
+
+      role: 'Frontend Developer',
+      year: '2026',
+
+      github:
+        'https://github.com/setiawanwibi/kalist',
+      
+      webAccess: 'https://kalist-nine.vercel.app/',
+    },
+
+
+    // ================================
+    // PROJECT 05
     // KAJOE VILLA
     // ================================
     {
       id: 7,
-      number: '04',
+      number: '05',
       category: 'Web Development',
       systemName: 'KAJOE VILLA',
       title: 'Luxury Hospitality Booking Experience',
@@ -285,12 +348,12 @@ function Projects() {
 
 
     // ================================
-    // PROJECT 05
+    // PROJECT 06
     // GO-LEARN
     // ================================
     {
       id: 3,
-      number: '05',
+      number: '06',
       category: 'Web Development',
       systemName: 'Golearn',
       title: 'Online Learning Platform',
@@ -333,12 +396,12 @@ function Projects() {
 
 
     // ================================
-    // PROJECT 06
+    // PROJECT 07
     // SAVORHOUSE
     // ================================
     {
       id: 4,
-      number: '06',
+      number: '07',
       category: 'UI/UX Design',
       systemName: 'Savorhouse',
       title: 'Restaurant Ordering Platform',
@@ -376,12 +439,12 @@ function Projects() {
 
 
     // ================================
-    // PROJECT 07
+    // PROJECT 08
     // GADGETHUB
     // ================================
     {
       id: 5,
-      number: '07',
+      number: '08',
       category: 'UI/UX Design',
       systemName: 'GadgetHub',
       title: 'E-Commerce Platform',
@@ -494,7 +557,6 @@ function Projects() {
         {/* ================================
             HEADING
         ================================ */}
-
         <motion.div
           className="section-heading projects-heading"
 
@@ -538,7 +600,6 @@ function Projects() {
         {/* ================================
             FILTER
         ================================ */}
-
         <div className="project-filter">
 
           {filters.map((item) => (
@@ -567,7 +628,6 @@ function Projects() {
         {/* ================================
             PROJECT LIST
         ================================ */}
-
         <div className="projects-list">
 
           <AnimatePresence mode="popLayout">
