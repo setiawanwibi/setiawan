@@ -204,7 +204,7 @@ function CommandPalette({ isOpen, onClose }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
+          transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
           onClick={onClose}
         >
           <motion.div
@@ -212,12 +212,35 @@ function CommandPalette({ isOpen, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
-            initial={{ opacity: 0, y: -16, scale: 0.97 }}
+            initial={{ opacity: 0, y: -14, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.97 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -10, scale: 0.96 }}
+            transition={{
+              type: 'spring',
+              stiffness: 440,
+              damping: 32,
+              mass: 0.8,
+            }}
             onClick={(event) => event.stopPropagation()}
           >
+            <div className="cmd-window-bar">
+              <div className="mac-traffic-lights">
+                <button
+                  type="button"
+                  className="mac-dot mac-dot-red"
+                  onClick={onClose}
+                  aria-label="Close Spotlight"
+                />
+                <button
+                  type="button"
+                  className="mac-dot mac-dot-yellow"
+                  onClick={onClose}
+                  aria-label="Minimize Spotlight"
+                />
+                <span className="mac-dot mac-dot-green" aria-hidden="true" />
+              </div>
+              <span className="mac-window-title">Spotlight Search</span>
+            </div>
             <div className="cmd-input-row">
               <FiSearch className="cmd-search-icon" />
               <input

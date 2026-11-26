@@ -304,6 +304,7 @@ function Projects() {
   const [activeProject, setActiveProject] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
   const [filter, setFilter] = useState('All')
+  const [isModalExpanded, setIsModalExpanded] = useState(false)
 
   const projects = baseProjects.map((base) => {
     const itemT = t.projects.items[base.id] || {}
@@ -357,6 +358,7 @@ function Projects() {
   const closeProject = () => {
     setActiveProject(null)
     setActiveImage(0)
+    setIsModalExpanded(false)
     document.body.style.overflow = ''
   }
 
@@ -856,16 +858,21 @@ function Projects() {
               opacity: 0,
             }}
 
+            transition={{
+              duration: 0.22,
+              ease: [0.32, 0.72, 0, 1],
+            }}
+
             onClick={closeProject}
           >
 
             <motion.div
-              className="project-modal"
+              className={`project-modal ${isModalExpanded ? 'expanded' : ''}`}
 
               initial={{
                 opacity: 0,
-                y: 30,
-                scale: 0.98,
+                y: 18,
+                scale: 0.94,
               }}
 
               animate={{
@@ -876,12 +883,15 @@ function Projects() {
 
               exit={{
                 opacity: 0,
-                y: 20,
-                scale: 0.98,
+                y: 12,
+                scale: 0.95,
               }}
 
               transition={{
-                duration: 0.35,
+                type: 'spring',
+                stiffness: 420,
+                damping: 32,
+                mass: 0.85,
               }}
 
               onClick={(event) =>
@@ -889,19 +899,45 @@ function Projects() {
               }
             >
 
-              {/* CLOSE */}
+              {/* macOS / iOS WINDOW BAR */}
 
-              <button
-                className="project-modal-close"
+              <div className="mac-window-bar">
+                <div className="mac-traffic-lights">
+                  <button
+                    type="button"
+                    className="mac-dot mac-dot-red"
+                    onClick={closeProject}
+                    aria-label="Close modal"
+                    title="Close (Esc)"
+                  />
+                  <button
+                    type="button"
+                    className="mac-dot mac-dot-yellow"
+                    onClick={closeProject}
+                    aria-label="Minimize modal"
+                    title="Minimize"
+                  />
+                  <button
+                    type="button"
+                    className="mac-dot mac-dot-green"
+                    onClick={() => setIsModalExpanded((prev) => !prev)}
+                    aria-label="Toggle expand modal"
+                    title="Expand"
+                  />
+                </div>
 
-                onClick={closeProject}
+                <span className="mac-window-title">
+                  {currentModalProject.systemName || currentModalProject.category}
+                </span>
 
-                aria-label="Close project"
-              >
-
-                <FiX />
-
-              </button>
+                <button
+                  className="project-modal-close"
+                  onClick={closeProject}
+                  aria-label="Close project"
+                >
+                  <FiX />
+                </button>
+              </div>
 
 
               {/* NUMBER */}

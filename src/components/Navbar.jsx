@@ -173,10 +173,23 @@ function Navbar({ onOpenCommand }) {
               type="button"
               className="cmd-trigger"
               onClick={onOpenCommand}
-              aria-label="Open command palette"
+              aria-label="Open Spotlight command palette"
               title="Ctrl + K"
             >
-              <span>⌘K</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                width="13"
+                height="13"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <span className="cmd-trigger-text">Spotlight</span>
+              <kbd className="cmd-trigger-kbd">⌘K</kbd>
             </button>
           )}
 
@@ -322,6 +335,22 @@ function Navbar({ onOpenCommand }) {
 
         <div className="mobile-sidebar-header">
 
+          <div className="mac-traffic-lights">
+            <button
+              type="button"
+              className="mac-dot mac-dot-red"
+              onClick={closeMenu}
+              aria-label="Close navigation menu"
+            />
+            <button
+              type="button"
+              className="mac-dot mac-dot-yellow"
+              onClick={closeMenu}
+              aria-label="Minimize navigation menu"
+            />
+            <span className="mac-dot mac-dot-green" aria-hidden="true" />
+          </div>
+
           <div className="mobile-sidebar-title">
 
             <span className="mobile-sidebar-label">
@@ -407,7 +436,7 @@ function Navbar({ onOpenCommand }) {
 
           <div className="mobile-sidebar-lang">
             <span className="mobile-sidebar-lang-label">
-              Language
+              {language === 'ID' ? 'Bahasa' : 'Language'}
             </span>
             <button
               type="button"
@@ -426,25 +455,28 @@ function Navbar({ onOpenCommand }) {
             </button>
           </div>
 
-          <span className="mobile-sidebar-bottom-label">
-            {t.navbar.mobileAvailable}
-          </span>
+          <div className="mobile-sidebar-cta-row">
+            <div className="mobile-sidebar-status">
+              <span className="hero-status-dot" aria-hidden="true" />
+              <span className="mobile-sidebar-bottom-label">
+                {t.navbar.mobileAvailable}
+              </span>
+            </div>
 
+            <a
+              href="#contact"
+              className="mobile-sidebar-cta-btn"
+              onClick={closeMenu}
+            >
+              <span>
+                {t.navbar.mobileCta}
+              </span>
 
-          <a
-            href="#contact"
-            onClick={closeMenu}
-          >
-
-            <span>
-              {t.navbar.mobileCta}
-            </span>
-
-            <span className="mobile-sidebar-cta-arrow">
-              ↗
-            </span>
-
-          </a>
+              <span className="mobile-sidebar-cta-arrow">
+                ↗
+              </span>
+            </a>
+          </div>
 
         </div>
 

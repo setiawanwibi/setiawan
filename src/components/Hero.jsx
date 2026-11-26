@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   animate,
   motion,
@@ -14,8 +14,32 @@ import {
 import { useLanguage } from '../context/useLanguage'
 
 function Hero() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [glarePos, setGlarePos] = useState({ x: 50, y: 50, active: false })
+  const [hasDragged, setHasDragged] = useState(false)
+  const [localTime, setLocalTime] = useState(() =>
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date())
+  )
+
+  useEffect(() => {
+    const updateClock = () => {
+      setLocalTime(
+        new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date())
+      )
+    }
+    const timer = setInterval(updateClock, 30000)
+    return () => clearInterval(timer)
+  }, [])
 
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -162,14 +186,28 @@ function Hero() {
           </div>
 
 
-          {/* Location */}
+          {/* Live Status & Location Pill */}
 
-          <div className="hero-location">
+          <div className="hero-status-pill">
+
+            <span className="hero-status-dot" aria-hidden="true" />
+
+            <span>
+              {t.contact.available}
+            </span>
+
+            <span className="hero-status-sep">·</span>
 
             <FiMapPin />
 
             <span>
               {t.hero.location}
+            </span>
+
+            <span className="hero-status-sep">·</span>
+
+            <span className="hero-status-time">
+              {localTime} WIB
             </span>
 
           </div>
@@ -231,6 +269,7 @@ function Hero() {
       drag
       dragElastic={0.45}
       dragConstraints={{ top: -25, left: -140, right: 140, bottom: 150 }}
+      onDragStart={() => setHasDragged(true)}
       onDragEnd={handleLanyardDragEnd}
       style={{
         x: dragX,
@@ -286,6 +325,17 @@ function Hero() {
       </motion.div>
 
     </motion.div>
+
+    {!hasDragged && (
+      <motion.div
+        className="lanyard-drag-hint"
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.1, duration: 0.5 }}
+      >
+        <span>✦ {language === 'ID' ? 'Tarik kartu' : 'Drag card'}</span>
+      </motion.div>
+    )}
 
   </div>
 

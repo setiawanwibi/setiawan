@@ -5,7 +5,7 @@
 ========================================================= */
 
 :root {
-  font-family: 'Inter', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', sans-serif;
 
   color: #f8fafc;
   background: #060912;
@@ -404,11 +404,14 @@ section:not(:first-child)::before {
   height: 76px;
   z-index: 1000;
 
-  background: rgba(8, 11, 20, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(8, 12, 24, 0.52);
+  backdrop-filter: saturate(190%) blur(26px);
+  -webkit-backdrop-filter: saturate(190%) blur(26px);
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 34px rgba(2, 6, 23, 0.32);
 
   transition:
     background 0.3s ease,
@@ -1106,6 +1109,49 @@ html.light .exp-lightbox-dialog {
   top: -19px;
 }
 
+/* iOS 26 Liquid Glass Overrides & Drag Hint */
+
+html.light .navbar {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: saturate(190%) blur(26px);
+  -webkit-backdrop-filter: saturate(190%) blur(26px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.lanyard-drag-hint {
+  position: absolute;
+  bottom: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 24px rgba(2, 6, 23, 0.35);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html.light .lanyard-drag-hint {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px rgba(15, 23, 42, 0.08);
+  color: #334155;
+}
+
 .card-glare {
   position: absolute;
   inset: 0;
@@ -1148,6 +1194,491 @@ html.light .project-filter-pill {
   font-weight: 600;
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   iOS 26 / macOS 26 LIQUID GLASS DESIGN SYSTEM
+========================================================= */
+
+.navbar-menu {
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: saturate(200%) blur(24px);
+  -webkit-backdrop-filter: saturate(200%) blur(24px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 24px rgba(2, 6, 23, 0.22);
+}
+
+html.light .navbar-menu {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.cmd-trigger {
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.cmd-trigger-text {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.cmd-trigger-kbd {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+html.light .cmd-trigger-kbd {
+  background: rgba(15, 23, 42, 0.07);
+  color: #334155;
+}
+
+@media (max-width: 900px) {
+  .cmd-trigger-text {
+    display: none;
+  }
+}
+
+.project-card,
+.stat-card,
+.focus-card,
+.skill-group,
+.contact-card,
+.education-card,
+.experience-card {
+  border-radius: 22px;
+  backdrop-filter: saturate(170%) blur(18px);
+  -webkit-backdrop-filter: saturate(170%) blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.light .project-card,
+html.light .stat-card,
+html.light .focus-card,
+html.light .skill-group,
+html.light .contact-card,
+html.light .education-card,
+html.light .experience-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 28px rgba(15, 23, 42, 0.05);
+}
+
+/* =========================================================
+   iOS 26 / macOS 26 TRAFFIC LIGHTS & LIQUID GLASS MODALS
+========================================================= */
+
+.mac-window-bar,
+.cmd-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cmd-window-bar {
+  padding: 12px 16px 10px;
+  margin-bottom: 0;
+  justify-content: flex-start;
+}
+
+html.light .mac-window-bar,
+html.light .cmd-window-bar {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+.mac-traffic-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mac-dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.mac-dot:hover {
+  transform: scale(1.12);
+  filter: brightness(1.06);
+}
+
+.mac-dot-red {
+  background: #ff5f57;
+  box-shadow: 0 0 8px rgba(255, 95, 87, 0.35);
+}
+
+.mac-dot-yellow {
+  background: #febc2e;
+  box-shadow: 0 0 8px rgba(254, 188, 46, 0.3);
+}
+
+.mac-dot-green {
+  background: #28c840;
+  box-shadow: 0 0 8px rgba(40, 200, 64, 0.3);
+}
+
+.mac-window-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.light .mac-window-title {
+  color: #64748b;
+}
+
+.project-modal {
+  border-radius: 26px !important;
+  background: rgba(11, 16, 28, 0.78) !important;
+  backdrop-filter: saturate(200%) blur(32px) !important;
+  -webkit-backdrop-filter: saturate(200%) blur(32px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 32px 84px rgba(0, 0, 0, 0.6) !important;
+  will-change: transform, opacity;
+  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-modal.expanded {
+  max-width: 1080px !important;
+  width: 94% !important;
+}
+
+.project-modal .project-modal-close {
+  position: static !important;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+}
+
+html.light .project-modal {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 28px 70px rgba(15, 23, 42, 0.14) !important;
+}
+
+.exp-lightbox-dialog {
+  border-radius: 26px;
+  background: rgba(11, 16, 28, 0.8);
+  backdrop-filter: saturate(200%) blur(32px);
+  -webkit-backdrop-filter: saturate(200%) blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 32px 80px rgba(0, 0, 0, 0.6);
+  will-change: transform, opacity;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-lightbox-dialog.expanded {
+  width: min(1100px, 95%);
+}
+
+html.light .exp-lightbox-dialog {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 28px 70px rgba(15, 23, 42, 0.14);
+}
+
+.cmd-dialog {
+  border-radius: 24px;
+  background: rgba(11, 16, 28, 0.78);
+  backdrop-filter: saturate(200%) blur(32px);
+  -webkit-backdrop-filter: saturate(200%) blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 30px 80px rgba(0, 0, 0, 0.6);
+  will-change: transform, opacity;
+}
+
+html.light .cmd-dialog {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 60px rgba(15, 23, 42, 0.15);
+}
+
+/* =========================================================
+   APPLE HERO STATUS PILL, TACTILE PRESS & CONTACT CHROME
+========================================================= */
+
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+html.light .hero-status-pill {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 18px rgba(15, 23, 42, 0.05);
+  color: #334155;
+}
+
+.hero-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  animation: heroStatusPulse 2.2s infinite;
+}
+
+@keyframes heroStatusPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.hero-status-sep {
+  opacity: 0.4;
+}
+
+.hero-status-time {
+  font-variant-numeric: tabular-nums;
+  color: #94a3b8;
+}
+
+html.light .hero-status-time {
+  color: #64748b;
+}
+
+.contact-window-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.light .contact-window-bar {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+.hero-btn,
+.project-view-btn,
+.project-source-btn,
+.theme-toggle,
+.lang-toggle,
+.cmd-trigger,
+.contact-copy-btn,
+.project-filter button {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.hero-btn:active,
+.project-view-btn:active,
+.project-source-btn:active,
+.theme-toggle:active,
+.lang-toggle:active,
+.cmd-trigger:active,
+.contact-copy-btn:active,
+.project-filter button:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   iOS 26 MOBILE NAVBAR & LIQUID GLASS SHEET
+========================================================= */
+
+@media (max-width: 600px) {
+  .navbar-actions .lang-toggle {
+    display: none;
+  }
+
+  .cmd-trigger {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+
+  .cmd-trigger-kbd {
+    display: none;
+  }
+}
+
+.mobile-sidebar {
+  top: 84px !important;
+  left: 12px !important;
+  right: 12px !important;
+  width: auto !important;
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  border-radius: 28px !important;
+  background: rgba(10, 15, 28, 0.78) !important;
+  backdrop-filter: saturate(200%) blur(32px) !important;
+  -webkit-backdrop-filter: saturate(200%) blur(32px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 28px 70px rgba(2, 6, 23, 0.65) !important;
+  transition:
+    opacity 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html.light .mobile-sidebar {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 60px rgba(15, 23, 42, 0.16) !important;
+}
+
+.mobile-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mobile-sidebar-close {
+  border-radius: 999px !important;
+}
+
+.mobile-sidebar-menu {
+  gap: 4px !important;
+}
+
+.mobile-sidebar-menu a {
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease !important;
+}
+
+.mobile-sidebar-menu a:active {
+  transform: scale(0.98);
+}
+
+.mobile-sidebar-menu a.active {
+  background: rgba(59, 130, 246, 0.15) !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+
+.mobile-sidebar-menu a.active::before {
+  display: none !important;
+}
+
+html.light .mobile-sidebar-menu a.active {
+  background: #eff6ff !important;
+  border-color: rgba(37, 99, 235, 0.22) !important;
+}
+
+.mobile-sidebar-bottom {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+  padding-top: 14px !important;
+}
+
+.mobile-sidebar-lang {
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 0 12px !important;
+  margin-bottom: 0 !important;
+}
+
+.mobile-sidebar-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mobile-sidebar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mobile-sidebar-bottom-label {
+  font-size: 11.5px !important;
+  line-height: 1.35;
+}
+
+.mobile-sidebar-cta-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  flex-shrink: 0;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
 }
 
 /* =========================================================
@@ -4112,10 +4643,10 @@ html.light .mobile-sidebar-bottom-label {
   background:
     radial-gradient(
       ellipse at 50% 15%,
-      #52e83d 0%,
-      #1a9418 35%,
-      #07630d 70%,
-      #033e08 100%
+      #10b981 0%,
+      #059669 35%,
+      #065f46 70%,
+      #042f2e 100%
     );
 
   transform: rotate(5deg);
@@ -4123,10 +4654,10 @@ html.light .mobile-sidebar-bottom-label {
   box-shadow:
     inset 0 20px 40px
     rgba(
-      120,
-      255,
-      90,
-      0.18
+      52,
+      211,
+      153,
+      0.16
     );
 }
 
@@ -4145,10 +4676,10 @@ html.light .mobile-sidebar-bottom-label {
   background:
     radial-gradient(
       ellipse at 50% 15%,
-      #61ef46 0%,
-      #1d9417 40%,
-      #07620d 75%,
-      #033d08 100%
+      #34d399 0%,
+      #10b981 35%,
+      #065f46 75%,
+      #042f2e 100%
     );
 
   transform: rotate(-4deg);

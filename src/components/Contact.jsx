@@ -62,6 +62,18 @@ function Contact() {
           <div className="contact-glow contact-glow-yellow"></div>
           <div className="contact-grid"></div>
 
+          {/* macOS Window Bar */}
+          <div className="contact-window-bar">
+            <div className="mac-traffic-lights" aria-hidden="true">
+              <span className="mac-dot mac-dot-red" />
+              <span className="mac-dot mac-dot-yellow" />
+              <span className="mac-dot mac-dot-green" />
+            </div>
+            <span className="mac-window-title">
+              {t.contact.eyebrow}
+            </span>
+          </div>
+
           {/* Main Content */}
           <div className="contact-content">
 
