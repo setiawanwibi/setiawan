@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   FiArrowUpRight,
@@ -8,6 +9,16 @@ import {
   FiChevronLeft,
   FiChevronRight,
 } from 'react-icons/fi'
+import { useLanguage } from '../context/useLanguage'
+
+// ================================
+// LIMSKU (BBPOM)
+// ================================
+import limskuCover from '../assets/projects/limsku/limskucover.png'
+import limsku1 from '../assets/projects/limsku/limsku1.png'
+import limsku2 from '../assets/projects/limsku/limsku2.png'
+import limsku3 from '../assets/projects/limsku/limsku3.png'
+import limsku4 from '../assets/projects/limsku/limsku4.png'
 
 // ================================
 // PLN FUEL
@@ -96,401 +107,238 @@ import savorhousePayment from '../assets/projects/savorhouse/payment.png'
 import gadgetHubCover from '../assets/projects/gadgethub/cover.png'
 import gadgetHubDesign from '../assets/projects/gadgethub/design.png'
 
+export const baseProjects = [
+  {
+    id: 9,
+    number: '01',
+    systemName: 'LIMSKU',
+    cover: limskuCover,
+    images: [
+      limskuCover,
+      limsku1,
+      limsku2,
+      limsku3,
+      limsku4,
+    ],
+    technologies: [
+      'CodeIgniter 3',
+      'PHP',
+      'MySQL',
+      'Bootstrap',
+      'JavaScript',
+      'jQuery',
+      'AJAX',
+      'DataTables',
+    ],
+    year: '2026',
+  },
+  {
+    id: 1,
+    number: '02',
+    systemName: 'SIPER BBM',
+    cover: plnFuelCover,
+    images: [
+      plnFuelDashboard,
+      plnFuelReport,
+      plnFuelAnalysis,
+      plnFuelReports,
+    ],
+    technologies: ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'Figma'],
+    year: '2026',
+    github: 'https://github.com/setiawanwibi/siper_bbm',
+  },
+  {
+    id: 2,
+    number: '03',
+    systemName: 'SIGAP PLN',
+    cover: plnFieldCover,
+    images: [
+      plnFieldDashboard,
+      plnFieldWorkReport,
+      plnFieldComplaints,
+    ],
+    technologies: ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'Figma'],
+    year: '2025',
+    github: 'https://github.com/setiawanwibi/sigap-pln',
+  },
+  {
+    id: 6,
+    number: '04',
+    systemName: 'Griya Kost',
+    cover: griyaKostCover,
+    images: [
+      griyaKostGambar1,
+      griyaKostGambar2,
+      griyaKostGambar3,
+      griyaKostGambar4,
+      griyaKostGambar5,
+      griyaKostGambar6,
+      griyaKostGambar7,
+      griyaKostGambar8,
+      griyaKostGambar9,
+      griyaKostGambar10,
+      griyaKostGambar11,
+    ],
+    technologies: [
+      'React',
+      'Vite',
+      'JavaScript',
+      'Node.js',
+      'Express.js',
+      'REST API',
+      'MySQL',
+    ],
+    year: '2026',
+    github: 'https://github.com/setiawanwibi/griyakost',
+    demo: 'https://griyakost-ten.vercel.app/',
+    systemDemo:
+      'https://drive.google.com/drive/folders/1SkUtSQwCgW8vudqVXYEPdTaAOyMoP_mP?usp=drive_link',
+  },
+  {
+    id: 8,
+    number: '05',
+    systemName: 'KALIST',
+    cover: kalistCover,
+    images: [
+      kalist1,
+      kalist2,
+      kalist3,
+      kalist4,
+      kalist5,
+      kalist6,
+      kalist7,
+      kalist8,
+    ],
+    technologies: [
+      'React.js',
+      'Vite',
+      'JavaScript',
+      'React Router',
+      'Context API',
+      'CSS',
+      'Lucide React',
+    ],
+    year: '2026',
+    github: 'https://github.com/setiawanwibi/kalist',
+    webAccess: 'https://kalist-nine.vercel.app/',
+  },
+  {
+    id: 7,
+    number: '06',
+    systemName: 'KAJOE VILLA',
+    cover: kajoeVillaCover,
+    images: [
+      kajoeVilla1,
+      kajoeVilla2,
+      kajoeVilla4,
+      kajoeVilla5,
+      kajoeVilla6,
+      kajoeVilla7,
+      kajoeVilla8,
+      kajoeVilla9,
+      kajoeVilla10,
+      kajoeVilla11,
+    ],
+    technologies: [
+      'React',
+      'Vite',
+      'JavaScript',
+      'Tailwind CSS',
+      'Framer Motion',
+    ],
+    year: '2026',
+    github: 'https://github.com/setiawanwibi/kajoe-villa',
+    webAccess: 'https://kajoe-villa.vercel.app/',
+  },
+  {
+    id: 3,
+    number: '07',
+    systemName: 'Golearn',
+    cover: goLearnGambar1,
+    images: [
+      goLearnGambar1,
+      goLearnGambar2,
+      goLearnGambar3,
+      goLearnGambar4,
+      goLearnGambar5,
+      goLearnGambar6,
+    ],
+    technologies: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'Figma'],
+    year: '2024',
+    github: 'https://github.com/setiawanwibi/go-learn',
+    demo: 'https://golearn.free.je/',
+  },
+  {
+    id: 4,
+    number: '08',
+    systemName: 'Savorhouse',
+    cover: savorhouseCover,
+    images: [
+      savorhouseCover,
+      savorhouseDashboard,
+      savorhouseMenu,
+      savorhouseRegister,
+      savorhouseOrder,
+      savorhousePayment,
+    ],
+    technologies: ['Figma', 'UI Design', 'UX Design', 'Prototyping'],
+    year: '2025',
+    figma:
+      'https://www.figma.com/design/UjE7BehvBtobHyovG1g5iL/Savorhouse?node-id=0-1&p=f&m=draw',
+  },
+  {
+    id: 5,
+    number: '09',
+    systemName: 'GadgetHub',
+    cover: gadgetHubCover,
+    images: [gadgetHubDesign],
+    technologies: ['Figma', 'UI Design', 'UX Design', 'Prototyping'],
+    year: '2024',
+    figma:
+      'https://www.figma.com/design/DXcehTtVDcRICHr6cBrley/Gadgethub---MPTI?node-id=0-1&p=f&t=8qz4MbHkNyfjD0ZB-0',
+  },
+]
 
 function Projects() {
+  const { t } = useLanguage()
   const [activeProject, setActiveProject] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
   const [filter, setFilter] = useState('All')
 
-
-  const projects = [
-
-    // ================================
-    // PROJECT 01
-    // PLN FUEL
-    // ================================
-    {
-      id: 1,
-      number: '01',
-      category: 'Web Development',
-      systemName: 'SIPER BBM',
-      title: 'PLN Fuel Monitoring & Efficiency Analysis System',
-
-      cover: plnFuelCover,
-
-      images: [
-        plnFuelDashboard,
-        plnFuelReport,
-        plnFuelAnalysis,
-        plnFuelReports,
-      ],
-
-      shortDescription:
-        'A web-based information system for reporting and monitoring operational vehicle fuel consumption with fuel usage efficiency analysis.',
-
-      description:
-        'A web-based information system developed to digitalize operational vehicle fuel reporting at PT PLN (Persero) UP3 Tanjungkarang. The system manages fuel records, generates reports, visualizes consumption data, and provides analysis of fuel usage efficiency to support monitoring and evaluation.',
-
-      technologies: [
-        'Laravel',
-        'PHP',
-        'MySQL',
-        'JavaScript',
-        'Figma',
-      ],
-
-      role: 'Fullstack Developer',
-      year: '2026',
-
-      github:
-        'https://github.com/setiawanwibi/siper_bbm',
-    },
-
-
-    // ================================
-    // PROJECT 02
-    // PLN FIELD
-    // ================================
-    {
-      id: 2,
-      number: '02',
-      category: 'Web Development',
-      systemName: 'SIGAP PLN',
-      title:
-        'Field Work Reporting & Customer Complaint System',
-
-      cover: plnFieldCover,
-
-      images: [
-        plnFieldDashboard,
-        plnFieldWorkReport,
-        plnFieldComplaints,
-      ],
-
-      shortDescription:
-        'A Laravel-based digital system for managing field worker reports and documenting customer complaints at PT PLN (Persero) UP3 Tanjung Karang – ULP Karang.',
-
-      description:
-        'A web-based information system developed to support integrated reporting of field work and customer complaints at PT PLN (Persero) UP3 Tanjung Karang – ULP Karang. The system is designed to structure field worker reports, manage customer complaint records, simplify monitoring and evaluation, and support faster and more transparent service processes.',
-
-      technologies: [
-        'Laravel',
-        'PHP',
-        'MySQL',
-        'JavaScript',
-        'Figma',
-      ],
-
-      role: 'Fullstack Developer',
-      year: '2025',
-
-      github:
-        'https://github.com/setiawanwibi/sigap-pln',
-    },
-
-
-    // ================================
-    // PROJECT 03
-    // GRIYA KOST
-    // ================================
-    {
-      id: 6,
-      number: '03',
-      category: 'Web Development',
-      systemName: 'Griya Kost',
-      title: 'Griya Kost Management System',
-
-      cover: griyaKostCover,
-
-      images: [
-        griyaKostGambar1,
-        griyaKostGambar2,
-        griyaKostGambar3,
-        griyaKostGambar4,
-        griyaKostGambar5,
-        griyaKostGambar6,
-        griyaKostGambar7,
-        griyaKostGambar8,
-        griyaKostGambar9,
-        griyaKostGambar10,
-        griyaKostGambar11,
-      ],
-
-      shortDescription:
-        'A full-stack web application for managing rooms, tenants, payments, finances, and reports for Griya Kost ITERA.',
-
-      description:
-        'Griya Kost is a full-stack web-based management system developed for Griya Kost ITERA to support and simplify its daily administrative operations. The project was developed to address the limitations of the previous manual management process, which relied on Excel for recording and managing room, tenant, payment, and financial data. This approach made data management more time-consuming and prone to input errors, inconsistencies, and difficulties in monitoring information. To address these challenges, the system provides centralized management for room data, tenant records, rental information, payment transactions, financial records, and reports through a responsive dashboard. The application uses a REST API architecture, JWT authentication, and a MySQL database, with the frontend and backend deployed online to provide a more efficient and organized management process.',
-
-      technologies: [
-        'React',
-        'Vite',
-        'JavaScript',
-        'Node.js',
-        'Express.js',
-        'REST API',
-        'MySQL',
-      ],
-
-      role: 'Full-Stack Web Developer',
-      year: '2026',
-
-      github:
-        'https://github.com/setiawanwibi/griyakost',
-
-      demo:
-        'https://griyakost-ten.vercel.app/',
-
-      systemDemo:
-        'https://drive.google.com/drive/folders/1SkUtSQwCgW8vudqVXYEPdTaAOyMoP_mP?usp=drive_link',
-    },
-
-
-    // ================================
-    // PROJECT 04
-    // KALIST
-    // ================================
-    {
-      id: 8,
-      number: '04',
-      category: 'Web Development',
-      systemName: 'KALIST',
-      title: 'Productivity & Watchlist Web App',
-
-      cover: kalistCover,
-
-      images: [
-        kalist1,
-        kalist2,
-        kalist3,
-        kalist4,
-        kalist5,
-        kalist6,
-        kalist7,
-        kalist8,
-      ],
-
-      shortDescription:
-        'A personal productivity and media management web application that combines daily task management with movie and TV show watchlists.',
-
-      description:
-        'KALIST is a personal productivity and media management web application designed to combine daily task management and movie or TV show watchlists in one focused interface. The application provides dedicated features for daily planning, task organization, content discovery, watchlist management, and personalized settings. The interface was designed with a clean and responsive approach for desktop and mobile devices, including light and dark theme support, responsive navigation, reusable components, and a focused user experience.',
-
-      technologies: [
-        'React.js',
-        'Vite',
-        'JavaScript',
-        'React Router',
-        'Context API',
-        'CSS',
-        'Lucide React',
-      ],
-
-      role: 'Frontend Developer',
-      year: '2026',
-
-      github:
-        'https://github.com/setiawanwibi/kalist',
-      
-      webAccess: 'https://kalist-nine.vercel.app/',
-    },
-
-
-    // ================================
-    // PROJECT 05
-    // KAJOE VILLA
-    // ================================
-    {
-      id: 7,
-      number: '05',
-      category: 'Web Development',
-      systemName: 'KAJOE VILLA',
-      title: 'Luxury Hospitality Booking Experience',
-
-      cover: kajoeVillaCover,
-
-      images: [
-        kajoeVilla1,
-        kajoeVilla2,
-        kajoeVilla4,
-        kajoeVilla5,
-        kajoeVilla6,
-        kajoeVilla7,
-        kajoeVilla8,
-        kajoeVilla9,
-        kajoeVilla10,
-        kajoeVilla11,
-      ],
-
-      shortDescription:
-        'A premium villa booking experience designed for a fictional luxury retreat in Ubud, Bali, featuring immersive visuals, suite selection, availability search, and a multi-step booking flow.',
-
-      description:
-        'KAJOE VILLA is a fictional luxury hospitality website concept designed for a private villa retreat in Ubud, Bali. The project focuses on creating an immersive and intuitive booking experience through editorial-inspired visual design, structured villa information, multilingual content, suite selection, availability search, and a multi-step booking journey. The interface combines responsive layouts, subtle motion interactions, gallery exploration, and reusable components to create a polished hospitality experience across desktop and mobile devices.',
-
-      technologies: [
-        'React',
-        'Vite',
-        'JavaScript',
-        'Tailwind CSS',
-        'Framer Motion',
-      ],
-
-      role: 'Frontend Developer & UI/UX Designer',
-      year: '2026',
-
-      github:
-        'https://github.com/setiawanwibi/kajoe-villa',
-
-      webAccess:
-        'https://kajoe-villa.vercel.app/',
-    },
-
-
-    // ================================
-    // PROJECT 06
-    // GO-LEARN
-    // ================================
-    {
-      id: 3,
-      number: '06',
-      category: 'Web Development',
-      systemName: 'Golearn',
-      title: 'Online Learning Platform',
-
-      cover: goLearnGambar1,
-
-      images: [
-        goLearnGambar1,
-        goLearnGambar2,
-        goLearnGambar3,
-        goLearnGambar4,
-        goLearnGambar5,
-        goLearnGambar6,
-      ],
-
-      shortDescription:
-        'A web-based learning platform designed to provide accessible online learning through structured educational content and learning packages.',
-
-      description:
-        'Go-Learn is a web-based online learning platform developed to provide users with accessible and structured educational content. The platform includes learning content, learning packages, user authentication, and an informative About page. The system was designed with a clean and responsive interface to create a simple and comfortable learning experience.',
-
-      technologies: [
-        'PHP',
-        'MySQL',
-        'HTML',
-        'CSS',
-        'JavaScript',
-        'Figma',
-      ],
-
-      role: 'Full-Stack Web Developer',
-      year: '2024',
-
-      github:
-        'https://github.com/setiawanwibi/go-learn',
-
-      demo:
-        'https://golearn.free.je/',
-    },
-
-
-    // ================================
-    // PROJECT 07
-    // SAVORHOUSE
-    // ================================
-    {
-      id: 4,
-      number: '07',
-      category: 'UI/UX Design',
-      systemName: 'Savorhouse',
-      title: 'Restaurant Ordering Platform',
-
-      cover: savorhouseCover,
-
-      images: [
-        savorhouseCover,
-        savorhouseDashboard,
-        savorhouseMenu,
-        savorhouseRegister,
-        savorhouseOrder,
-        savorhousePayment,
-      ],
-
-      shortDescription:
-        'A restaurant website concept designed to create a simple, intuitive, and visually consistent experience from menu discovery to payment.',
-
-      description:
-        'Savorhouse is a restaurant website UI/UX design concept focused on creating a clear and intuitive customer journey. The design covers menu exploration, customer registration, order management, and payment while maintaining a consistent visual identity across the platform.',
-
-      technologies: [
-        'Figma',
-        'UI Design',
-        'UX Design',
-        'Prototyping',
-      ],
-
-      role: 'UI/UX Designer',
-      year: '2025',
-
-      figma:
-        'https://www.figma.com/design/UjE7BehvBtobHyovG1g5iL/Savorhouse?node-id=0-1&p=f&m=draw',
-    },
-
-
-    // ================================
-    // PROJECT 08
-    // GADGETHUB
-    // ================================
-    {
-      id: 5,
-      number: '08',
-      category: 'UI/UX Design',
-      systemName: 'GadgetHub',
-      title: 'E-Commerce Platform',
-
-      cover: gadgetHubCover,
-
-      images: [
-        gadgetHubDesign,
-      ],
-
-      shortDescription:
-        'An e-commerce website concept designed to provide a simple and intuitive shopping experience for browsing products, managing orders, and completing purchases.',
-
-      description:
-        'GadgetHub is an e-commerce UI/UX design concept focused on creating a clean and straightforward shopping experience. The design covers product discovery, user authentication, product management, shopping orders, and payment flow with a consistent visual interface.',
-
-      technologies: [
-        'Figma',
-        'UI Design',
-        'UX Design',
-        'Prototyping',
-      ],
-
-      role: 'UI/UX Designer',
-      year: '2024',
-
-      figma:
-        'https://www.figma.com/design/DXcehTtVDcRICHr6cBrley/Gadgethub---MPTI?node-id=0-1&p=f&t=8qz4MbHkNyfjD0ZB-0',
-    },
+  const projects = baseProjects.map((base) => {
+    const itemT = t.projects.items[base.id] || {}
+    return {
+      ...base,
+      category: itemT.category || 'Web Development',
+      title: itemT.title || '',
+      shortDescription: itemT.shortDescription || '',
+      description: itemT.description || '',
+      role: itemT.role || '',
+      caseStudy: itemT.caseStudy || null,
+    }
+  })
+
+  const webCount = projects.filter(
+    (p) => p.category === 'Web Development'
+  ).length
+  const uiuxCount = projects.filter(
+    (p) => p.category === 'UI/UX Design'
+  ).length
+
+  const filterOptions = [
+    { key: 'All', label: t.projects.filterAll, count: projects.length },
+    { key: 'Web Development', label: t.projects.filterWeb, count: webCount },
+    { key: 'UI/UX Design', label: t.projects.filterUiUx, count: uiuxCount },
   ]
-
-
-  const filters = [
-    'All',
-    'Web Development',
-    'UI/UX Design',
-  ]
-
 
   const filteredProjects =
     filter === 'All'
       ? projects
-      : projects.filter(
-          (project) =>
-            project.category === filter
-        )
+      : projects.filter((project) => project.category === filter)
+
+  const currentModalProject = activeProject
+    ? projects.find((p) => p.id === activeProject.id) || activeProject
+    : null
 
 
   // ================================
@@ -545,6 +393,50 @@ function Projects() {
     )
   }
 
+  useEffect(() => {
+    if (!activeProject) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        closeProject()
+      } else if (event.key === 'ArrowRight' && activeProject.images.length > 1) {
+        setActiveImage((current) =>
+          current === activeProject.images.length - 1 ? 0 : current + 1
+        )
+      } else if (event.key === 'ArrowLeft' && activeProject.images.length > 1) {
+        setActiveImage((current) =>
+          current === 0 ? activeProject.images.length - 1 : current - 1
+        )
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [activeProject])
+
+  useEffect(() => {
+    const handleOpenProject = (event) => {
+      const targetId = event.detail
+      const targetBase = baseProjects.find((p) => p.id === targetId)
+      if (!targetBase) return
+      const itemT = t.projects.items[targetBase.id] || {}
+      setFilter('All')
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+      openProject({
+        ...targetBase,
+        category: itemT.category || 'Web Development',
+        title: itemT.title || '',
+        shortDescription: itemT.shortDescription || '',
+        description: itemT.description || '',
+        role: itemT.role || '',
+        caseStudy: itemT.caseStudy || null,
+      })
+    }
+
+    window.addEventListener('open-project', handleOpenProject)
+    return () => window.removeEventListener('open-project', handleOpenProject)
+  }, [t])
+
 
   return (
     <section
@@ -571,7 +463,8 @@ function Projects() {
           }}
 
           viewport={{
-            once: true,
+            once: false,
+            amount: 0.2,
           }}
 
           transition={{
@@ -580,18 +473,16 @@ function Projects() {
         >
 
           <span className="section-label">
-            PROJECTS
+            {t.projects.sectionLabel}
           </span>
 
           <h2>
-            Selected things
-            <span> I've built.</span>
+            {t.projects.headingStart}
+            <span>{t.projects.headingEnd}</span>
           </h2>
 
           <p>
-            A selection of projects combining
-            software development, information systems,
-            and user-centered design.
+            {t.projects.subheading}
           </p>
 
         </motion.div>
@@ -602,22 +493,36 @@ function Projects() {
         ================================ */}
         <div className="project-filter">
 
-          {filters.map((item) => (
+          {filterOptions.map((item) => (
 
             <button
-              key={item}
+              key={item.key}
 
               className={
-                filter === item
+                filter === item.key
                   ? 'active'
                   : ''
               }
 
               onClick={() =>
-                setFilter(item)
+                setFilter(item.key)
               }
             >
-              {item}
+              {filter === item.key && (
+                <motion.span
+                  layoutId="project-filter-pill"
+                  className="project-filter-pill"
+                  transition={{
+                    type: 'spring',
+                    stiffness: 380,
+                    damping: 30,
+                  }}
+                />
+              )}
+              <span className="project-filter-label">
+                {item.label}
+                <span className="project-filter-count">{item.count}</span>
+              </span>
             </button>
 
           ))}
@@ -643,12 +548,19 @@ function Projects() {
 
                   initial={{
                     opacity: 0,
-                    y: 30,
+                    y: 36,
+                    scale: 0.97,
                   }}
 
-                  animate={{
+                  whileInView={{
                     opacity: 1,
                     y: 0,
+                    scale: 1,
+                  }}
+
+                  viewport={{
+                    once: false,
+                    amount: 0.15,
                   }}
 
                   exit={{
@@ -656,9 +568,20 @@ function Projects() {
                     y: -20,
                   }}
 
+                  whileHover={{
+                    y: -12,
+                    scale: 1.018,
+                    transition: {
+                      type: 'spring',
+                      stiffness: 280,
+                      damping: 20,
+                      mass: 0.8,
+                    },
+                  }}
+
                   transition={{
                     duration: 0.5,
-                    delay: index * 0.08,
+                    delay: Math.min(index * 0.05, 0.25),
                   }}
 
                   onClick={() =>
@@ -673,6 +596,8 @@ function Projects() {
                     <img
                       src={project.cover}
                       alt={project.title}
+                      loading="lazy"
+                      decoding="async"
                     />
 
                     <span className="project-number">
@@ -724,7 +649,7 @@ function Projects() {
 
                     <div className="project-technologies">
 
-                      {project.technologies.map(
+                      {project.technologies.slice(0, 3).map(
                         (technology) => (
 
                           <span
@@ -734,6 +659,12 @@ function Projects() {
                           </span>
 
                         )
+                      )}
+
+                      {project.technologies.length > 3 && (
+                        <span className="project-tech-more">
+                          +{project.technologies.length - 3}
+                        </span>
                       )}
 
                     </div>
@@ -756,7 +687,7 @@ function Projects() {
                       }}
                     >
 
-                      View Project
+                      {t.projects.viewProject}
 
                       <FiArrowUpRight />
 
@@ -781,7 +712,7 @@ function Projects() {
 
                         <FiGithub />
 
-                        Source Code
+                        {t.projects.sourceCode}
 
                       </a>
 
@@ -806,7 +737,7 @@ function Projects() {
 
                         <FiExternalLink />
 
-                        Web Access
+                        {t.projects.webAccess}
 
                       </a>
 
@@ -831,7 +762,7 @@ function Projects() {
 
                         <FiExternalLink />
 
-                        View Figma
+                        {t.projects.viewFigma}
 
                       </a>
 
@@ -856,7 +787,7 @@ function Projects() {
 
                         <FiExternalLink />
 
-                        Demo System
+                        {t.projects.demoSystem}
 
                       </a>
 
@@ -881,7 +812,7 @@ function Projects() {
 
                         <FiExternalLink />
 
-                        Web Access
+                        {t.projects.webAccess}
 
                       </a>
 
@@ -905,9 +836,10 @@ function Projects() {
           PROJECT MODAL
       ================================ */}
 
-      <AnimatePresence>
+      {createPortal(
+        <AnimatePresence>
 
-        {activeProject && (
+          {currentModalProject && (
 
           <motion.div
             className="project-modal-overlay"
@@ -975,14 +907,14 @@ function Projects() {
               {/* NUMBER */}
 
               <span className="modal-project-number">
-                {activeProject.number}
+                {currentModalProject.number}
               </span>
 
 
               {/* CATEGORY */}
 
               <span className="modal-project-category">
-                {activeProject.category}
+                {currentModalProject.category}
               </span>
 
 
@@ -990,15 +922,15 @@ function Projects() {
 
               <h3>
 
-                {activeProject.systemName && (
+                {currentModalProject.systemName && (
                   <>
-                    {activeProject.systemName}
+                    {currentModalProject.systemName}
 
                     <br />
                   </>
                 )}
 
-                {activeProject.title}
+                {currentModalProject.title}
 
               </h3>
 
@@ -1008,11 +940,11 @@ function Projects() {
               <div className="modal-project-info">
 
                 <span>
-                  {activeProject.role}
+                  {currentModalProject.role}
                 </span>
 
                 <span>
-                  {activeProject.year}
+                  {currentModalProject.year}
                 </span>
 
               </div>
@@ -1028,19 +960,23 @@ function Projects() {
 
                   <img
                     src={
-                      activeProject.images[
+                      currentModalProject.images[
                         activeImage
                       ]
                     }
 
-                    alt={`${activeProject.title} ${
+                    alt={`${currentModalProject.title} ${
                       activeImage + 1
                     }`}
                   />
 
 
-                  {activeProject.images.length > 1 && (
+                  {currentModalProject.images.length > 1 && (
                     <>
+
+                      <span className="modal-gallery-counter">
+                        {activeImage + 1} / {currentModalProject.images.length}
+                      </span>
 
                       {/* PREVIOUS */}
 
@@ -1083,7 +1019,7 @@ function Projects() {
                         {' / '}
 
                         {String(
-                          activeProject.images.length
+                          currentModalProject.images.length
                         ).padStart(2, '0')}
 
                       </div>
@@ -1096,11 +1032,11 @@ function Projects() {
 
                 {/* THUMBNAILS */}
 
-                {activeProject.images.length > 1 && (
+                {currentModalProject.images.length > 1 && (
 
                   <div className="modal-gallery-thumbnails">
 
-                    {activeProject.images.map(
+                    {currentModalProject.images.map(
                       (image, index) => (
 
                         <button
@@ -1139,38 +1075,47 @@ function Projects() {
               {/* DESCRIPTION */}
 
               <p className="modal-project-description">
-                {activeProject.description}
+                {currentModalProject.description}
               </p>
+
+              {/* CASE STUDY (PROBLEM / ARCHITECTURE / IMPACT) */}
+
+              {currentModalProject.caseStudy && (
+                <div className="modal-case-study">
+                  <div className="case-study-card">
+                    <span>{t.projects.caseStudyProblem}</span>
+                    <p>{currentModalProject.caseStudy.problem}</p>
+                  </div>
+                  <div className="case-study-card">
+                    <span>{t.projects.caseStudyArchitecture}</span>
+                    <p>{currentModalProject.caseStudy.architecture}</p>
+                  </div>
+                  <div className="case-study-card">
+                    <span>{t.projects.caseStudyImpact}</span>
+                    <p>{currentModalProject.caseStudy.impact}</p>
+                  </div>
+                </div>
+              )}
 
 
               {/* UI/UX PROCESS */}
 
-              {activeProject.category ===
+              {currentModalProject.category ===
                 'UI/UX Design' && (
 
                 <div className="modal-project-stack">
 
                   <h4>
-                    Design Process
+                    {t.projects.designProcess}
                   </h4>
 
                   <div>
 
-                    <span>
-                      User Flow
-                    </span>
-
-                    <span>
-                      Wireframing
-                    </span>
-
-                    <span>
-                      UI Design
-                    </span>
-
-                    <span>
-                      Prototyping
-                    </span>
+                    {t.projects.designProcessSteps.map((step) => (
+                      <span key={step}>
+                        {step}
+                      </span>
+                    ))}
 
                   </div>
 
@@ -1185,17 +1130,17 @@ function Projects() {
 
                 <h4>
 
-                  {activeProject.category ===
+                  {currentModalProject.category ===
                   'UI/UX Design'
-                    ? 'Tools & Skills'
-                    : 'Technologies'}
+                    ? t.projects.toolsAndSkills
+                    : t.projects.technologies}
 
                 </h4>
 
 
                 <div>
 
-                  {activeProject.technologies.map(
+                  {currentModalProject.technologies.map(
                     (technology) => (
 
                       <span
@@ -1218,17 +1163,17 @@ function Projects() {
 
                 {/* GITHUB */}
 
-                {activeProject.github && (
+                {currentModalProject.github && (
 
                   <a
-                    href={activeProject.github}
+                    href={currentModalProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
 
                     <FiGithub />
 
-                    Source Code
+                    {t.projects.sourceCode}
 
                   </a>
 
@@ -1237,17 +1182,17 @@ function Projects() {
 
                 {/* FIGMA */}
 
-                {activeProject.figma && (
+                {currentModalProject.figma && (
 
                   <a
-                    href={activeProject.figma}
+                    href={currentModalProject.figma}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
 
                     <FiExternalLink />
 
-                    View Figma Prototype
+                    {t.projects.viewFigmaProto}
 
                   </a>
 
@@ -1256,17 +1201,17 @@ function Projects() {
 
                 {/* LIVE DEMO */}
 
-                {activeProject.demo && (
+                {currentModalProject.demo && (
 
                   <a
-                    href={activeProject.demo}
+                    href={currentModalProject.demo}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
 
                     <FiExternalLink />
 
-                    Live Demo
+                    {t.projects.liveDemo}
 
                   </a>
 
@@ -1275,17 +1220,17 @@ function Projects() {
 
                 {/* SYSTEM DEMO */}
 
-                {activeProject.systemDemo && (
+                {currentModalProject.systemDemo && (
 
                   <a
-                    href={activeProject.systemDemo}
+                    href={currentModalProject.systemDemo}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
 
                     <FiExternalLink />
 
-                    Demo System
+                    {t.projects.demoSystem}
 
                   </a>
 
@@ -1294,17 +1239,17 @@ function Projects() {
 
                 {/* WEB ACCESS */}
 
-                {activeProject.webAccess && (
+                {currentModalProject.webAccess && (
 
                   <a
-                    href={activeProject.webAccess}
+                    href={currentModalProject.webAccess}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
 
                     <FiExternalLink />
 
-                    Web Access
+                    {t.projects.webAccess}
 
                   </a>
 
@@ -1318,7 +1263,9 @@ function Projects() {
 
         )}
 
-      </AnimatePresence>
+        </AnimatePresence>,
+        document.body
+      )}
 
     </section>
   )

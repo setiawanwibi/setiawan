@@ -6,34 +6,22 @@ import {
   FiMonitor,
   FiArrowUpRight,
 } from 'react-icons/fi'
+import { useLanguage } from '../context/useLanguage'
 
 function Profile() {
-  const focusAreas = [
-    {
-      icon: <FiCode />,
-      title: 'Web Development',
-      description:
-        'Building responsive and functional web applications with modern development practices.',
-    },
-    {
-      icon: <FiMonitor />,
-      title: 'Software Development',
-      description:
-        'Turning real-world requirements into practical and maintainable digital solutions.',
-    },
-    {
-      icon: <FiLayout />,
-      title: 'UI/UX Design',
-      description:
-        'Designing clean interfaces with a focus on usability, consistency, and user experience.',
-    },
-    {
-      icon: <FiDatabase />,
-      title: 'Database & Systems',
-      description:
-        'Working with structured data, relational databases, and information systems.',
-    },
+  const { t } = useLanguage()
+
+  const focusIcons = [
+    <FiCode key="code" />,
+    <FiMonitor key="monitor" />,
+    <FiLayout key="layout" />,
+    <FiDatabase key="database" />,
   ]
+
+  const focusAreas = t.profile.focusAreas.map((item, index) => ({
+    ...item,
+    icon: focusIcons[index],
+  }))
 
   return (
     <section id="about" className="profile-section">
@@ -44,21 +32,20 @@ function Profile() {
           className="section-heading"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.6 }}
         >
           <span className="section-label">
-            PROFILE
+            {t.profile.sectionLabel}
           </span>
 
           <h2>
-            A little about
-            <span> me.</span>
+            {t.profile.headingStart}
+            <span>{t.profile.headingEnd}</span>
           </h2>
 
           <p>
-            A closer look at my background, interests, and
-            the areas I enjoy working in.
+            {t.profile.subheading}
           </p>
         </motion.div>
 
@@ -69,7 +56,7 @@ function Profile() {
             className="profile-intro"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.7 }}
           >
             <span className="profile-number">
@@ -77,33 +64,25 @@ function Profile() {
             </span>
 
             <h3>
-              Computer Science graduate
+              {t.profile.introTitleStart}
               <br />
-              with a passion for
-              <span> digital solutions.</span>
+              {t.profile.introTitleMid}
+              <span>{t.profile.introTitleEnd}</span>
             </h3>
 
             <p>
-              I am a Computer Science graduate from Universitas
-              Lampung with an interest in web development,
-              software engineering, UI/UX design, and information
-              systems.
+              {t.profile.introP1}
             </p>
 
             <p>
-              Throughout my academic journey and project
-              experience, I have worked on various digital
-              solutions ranging from web-based information
-              systems to interface design. I enjoy understanding
-              problems, exploring technologies, and turning ideas
-              into useful applications.
+              {t.profile.introP2}
             </p>
 
             <a
               href="#experience"
               className="text-link"
             >
-              Explore my experience
+              {t.profile.exploreExp}
               <FiArrowUpRight />
             </a>
           </motion.div>
@@ -113,29 +92,29 @@ function Profile() {
             className="profile-stats"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.7 }}
           >
 
             <div className="stat-card">
-              <span>Graduated</span>
-              <strong>2026</strong>
-              <small>Computer Science</small>
+              <span>{t.profile.stats.graduatedLabel}</span>
+              <strong>{t.profile.stats.graduatedYear}</strong>
+              <small>{t.profile.stats.graduatedMajor}</small>
             </div>
 
             <div className="stat-card">
-              <span>Academic</span>
-              <strong>3.54</strong>
-              <small>GPA / 4.00</small>
+              <span>{t.profile.stats.academicLabel}</span>
+              <strong>{t.profile.stats.academicGpa}</strong>
+              <small>{t.profile.stats.academicScale}</small>
             </div>
 
             <div className="stat-card stat-card-wide">
-              <span>Education</span>
+              <span>{t.profile.stats.educationLabel}</span>
               <strong>
-                Universitas Lampung
+                {t.profile.stats.educationSchool}
               </strong>
               <small>
-                Computer Science · FMIPA
+                {t.profile.stats.educationDept}
               </small>
             </div>
 
@@ -148,16 +127,16 @@ function Profile() {
           className="focus-header"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.15 }}
         >
           <div>
             <span className="section-label">
-              WHAT I DO
+              {t.profile.focusLabel}
             </span>
 
             <h3>
-              Areas I enjoy
-              <span> working in.</span>
+              {t.profile.focusTitleStart}
+              <span>{t.profile.focusTitleEnd}</span>
             </h3>
           </div>
         </motion.div>
@@ -170,7 +149,7 @@ function Profile() {
               key={item.title}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{
                 duration: 0.5,
                 delay: index * 0.08,

@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { useLanguage } from '../context/useLanguage'
 
-function Navbar() {
+function Navbar({ onOpenCommand }) {
+  const { language, toggleLanguage, t } = useLanguage()
+
   const [isLight, setIsLight] = useState(() => {
     return localStorage.getItem('theme') === 'light'
   })
@@ -18,36 +22,60 @@ function Navbar() {
   // ================================
 
   useEffect(() => {
-    const sections = document.querySelectorAll(
-      '#home, #about, #experience, #projects, #skills, #contact'
-    )
+    const sectionIds = [
+      'home',
+      'about',
+      'education',
+      'experience',
+      'projects',
+      'skills',
+      'contact',
+    ]
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter(entry => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              b.intersectionRatio - a.intersectionRatio
-          )
+    let rafId = null
 
-        if (visibleSections.length > 0) {
-          setActiveSection(
-            visibleSections[0].target.id
-          )
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5, 0.75],
+    const updateActiveSection = () => {
+      rafId = null
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+
+      if (nearBottom) {
+        setActiveSection('contact')
+        return
       }
-    )
 
-    sections.forEach(section =>
-      observer.observe(section)
-    )
+      const triggerY = Math.max(140, window.innerHeight * 0.35)
+      let current = 'home'
 
-    return () => observer.disconnect()
+      for (const id of sectionIds) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = id
+        }
+      }
+
+      setActiveSection(current)
+    }
+
+    const handleScroll = () => {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(updateActiveSection)
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
   }, [])
 
   // ================================
@@ -70,32 +98,7 @@ function Navbar() {
   // NAVIGATION
   // ================================
 
-  const navItems = [
-    {
-      id: 'home',
-      label: 'Home',
-    },
-    {
-      id: 'about',
-      label: 'About',
-    },
-    {
-      id: 'experience',
-      label: 'Experience',
-    },
-    {
-      id: 'projects',
-      label: 'Projects',
-    },
-    {
-      id: 'skills',
-      label: 'Skills',
-    },
-    {
-      id: 'contact',
-      label: 'Contact',
-    },
-  ]
+  const navItems = t.navbar.items
 
   return (
     <header className="navbar">
@@ -115,7 +118,7 @@ function Navbar() {
           className="navbar-logo"
           onClick={closeMenu}
         >
-          Muhammad Setiawan Wibisono
+          Setiawan.
         </a>
 
 
@@ -140,6 +143,17 @@ function Navbar() {
               }}
             >
               {item.label}
+              {activeSection === item.id && (
+                <motion.span
+                  layoutId="navbar-active-indicator"
+                  className="navbar-active-indicator"
+                  transition={{
+                    type: 'spring',
+                    stiffness: 380,
+                    damping: 32,
+                  }}
+                />
+              )}
             </a>
           ))}
 
@@ -152,6 +166,38 @@ function Navbar() {
 
         <div className="navbar-actions">
 
+          {/* Command Palette Trigger */}
+
+          {onOpenCommand && (
+            <button
+              type="button"
+              className="cmd-trigger"
+              onClick={onOpenCommand}
+              aria-label="Open command palette"
+              title="Ctrl + K"
+            >
+              <span>⌘K</span>
+            </button>
+          )}
+
+          {/* Language Toggle */}
+
+          <button
+            type="button"
+            className="lang-toggle"
+            onClick={toggleLanguage}
+            aria-label={t.navbar.langSwitchTitle}
+            title={t.navbar.langSwitchTitle}
+          >
+            <span className={`lang-badge ${language === 'ID' ? 'active' : ''}`}>
+              ID
+            </span>
+            <span className="lang-divider">/</span>
+            <span className={`lang-badge ${language === 'EN' ? 'active' : ''}`}>
+              EN
+            </span>
+          </button>
+
           {/* Theme Toggle */}
 
           <button
@@ -161,8 +207,8 @@ function Navbar() {
             aria-label="Toggle theme"
             title={
               isLight
-                ? 'Switch to dark mode'
-                : 'Switch to light mode'
+                ? t.navbar.themeDark
+                : t.navbar.themeLight
             }
           >
 
@@ -279,11 +325,11 @@ function Navbar() {
           <div className="mobile-sidebar-title">
 
             <span className="mobile-sidebar-label">
-              NAVIGATION
+              {t.navbar.mobileNavLabel}
             </span>
 
             <span className="mobile-sidebar-count">
-              06
+              {String(navItems.length).padStart(2, '0')}
             </span>
 
           </div>
@@ -359,8 +405,29 @@ function Navbar() {
 
         <div className="mobile-sidebar-bottom">
 
+          <div className="mobile-sidebar-lang">
+            <span className="mobile-sidebar-lang-label">
+              Language
+            </span>
+            <button
+              type="button"
+              className="lang-toggle"
+              onClick={toggleLanguage}
+              aria-label={t.navbar.langSwitchTitle}
+              title={t.navbar.langSwitchTitle}
+            >
+              <span className={`lang-badge ${language === 'ID' ? 'active' : ''}`}>
+                ID
+              </span>
+              <span className="lang-divider">/</span>
+              <span className={`lang-badge ${language === 'EN' ? 'active' : ''}`}>
+                EN
+              </span>
+            </button>
+          </div>
+
           <span className="mobile-sidebar-bottom-label">
-            Available for opportunities
+            {t.navbar.mobileAvailable}
           </span>
 
 
@@ -370,7 +437,7 @@ function Navbar() {
           >
 
             <span>
-              Get in Touch
+              {t.navbar.mobileCta}
             </span>
 
             <span className="mobile-sidebar-cta-arrow">

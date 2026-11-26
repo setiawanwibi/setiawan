@@ -4,10 +4,12 @@ import {
   FiGithub,
   FiLinkedin,
   FiMail,
-  FiArrowUpRight,
 } from 'react-icons/fi'
+import { useLanguage } from '../context/useLanguage'
 
 function Footer() {
+  const { t } = useLanguage()
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -49,7 +51,8 @@ function Footer() {
             y: 0,
           }}
           viewport={{
-            once: true,
+            once: false,
+            amount: 0.15,
           }}
           transition={{
             duration: 0.7,
@@ -84,7 +87,7 @@ function Footer() {
                 </strong>
 
                 <span>
-                  Web Developer · UI/UX Designer
+                  {t.footer.role}
                 </span>
               </div>
             </motion.a>
@@ -141,7 +144,7 @@ function Footer() {
             }}
           >
             <span>
-              Back to top
+              {t.footer.backToTop}
             </span>
 
             <span className="back-to-top-icon">
@@ -162,7 +165,8 @@ function Footer() {
             opacity: 1,
           }}
           viewport={{
-            once: true,
+            once: false,
+            amount: 0.15,
           }}
           transition={{
             delay: 0.25,
@@ -171,15 +175,15 @@ function Footer() {
         >
 
           <span>
-            © 2026 Muhammad Setiawan Wibisono
+            {t.footer.copyright}
           </span>
 
           <span className="footer-built">
-            Built with
+            {t.footer.builtWith}
             <span className="footer-dot">·</span>
-            React
+            {t.footer.react}
             <span className="footer-dot">·</span>
-            Deployed on Vercel
+            {t.footer.deployed}
           </span>
 
         </motion.div>

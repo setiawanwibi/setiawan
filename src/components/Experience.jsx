@@ -1,66 +1,97 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
   FiBriefcase,
   FiBookOpen,
   FiCamera,
   FiArrowUpRight,
   FiExternalLink,
+  FiChevronLeft,
+  FiChevronRight,
+  FiX,
 } from 'react-icons/fi'
+import { useLanguage } from '../context/useLanguage'
 
+import bbpomImg from '../assets/experience/bbpom.jpg'
 import sertifikatmulmed from '../assets/experience/sertifikatmulmed.png'
 import fotographer from '../assets/experience/fotographer.png'
+import plnInternshipImg from '../assets/experience/pln-internship.jpg'
 import sertifikatkp from '../assets/experience/sertifikatkp.png'
 
 function Experience() {
-  const experiences = [
+  const { t, language } = useLanguage()
+  const [cardSlides, setCardSlides] = useState({})
+  const [lightbox, setLightbox] = useState(null)
+
+  const experienceAssets = [
     {
-      year: '2026',
-      type: 'Academic Experience',
-      title: 'Assistant Lecturer',
-      organization: 'Universitas Lampung',
-      period: '2026',
-      employment: 'Full-time',
-      mode: 'On-site',
-      description:
-        'Assisted lecturers in supporting students throughout the Multimedia course, including practical sessions, learning activities, and academic assignments.',
-      tags: ['Teaching', 'Multimedia', 'Academic'],
+      icon: <FiBriefcase />,
+      image: bbpomImg,
+      images: [bbpomImg],
+      imageAlt: 'Balai Besar POM di Bandar Lampung',
+    },
+    {
       icon: <FiBookOpen />,
       image: sertifikatmulmed,
+      images: [sertifikatmulmed],
       imageAlt: 'Multimedia Assistant Lecturer Certificate',
     },
-
     {
-      year: '2025',
-      type: 'Professional Experience',
-      title: 'Video Editor & Photographer',
-      organization: 'YBM PLN UP3 Tanjung Karang',
-      period: 'Jun 2025 – Dec 2025',
-      employment: 'Part-time',
-      mode: 'Hybrid',
-      description:
-        'Handled event documentation as a photographer and videographer for community service and social welfare programs. Edited video content and created visual assets for organizational reports, publications, and official social media channels.',
-      tags: ['Photography', 'Video Editing', 'Digital Production'],
       icon: <FiCamera />,
       image: fotographer,
+      images: [fotographer],
       imageAlt: 'Photography and video documentation',
     },
-
     {
-      year: '2025',
-      type: 'Professional Experience',
-      title: 'Internship',
-      organization: 'PT PLN (Persero) UP3 Tanjung Karang',
-      period: 'Jun 2025 – Aug 2025',
-      employment: 'Apprenticeship',
-      mode: 'On-site',
-      description:
-        'Supported digital administrative processes and field work reporting through PLN’s internal systems, while contributing to structured data management, documentation, and digitalization initiatives.',
-      tags: ['Internship', 'Information Systems', 'Digitalization'],
       icon: <FiBriefcase />,
-      image: sertifikatkp,
-      imageAlt: 'PT PLN Internship Certificate',
+      image: plnInternshipImg,
+      images: [plnInternshipImg, sertifikatkp],
+      imageAlt: 'PT PLN (Persero) UP3 Tanjung Karang Internship',
     },
   ]
+
+  const experiences = t.experience.items.map((item, index) => ({
+    ...item,
+    ...experienceAssets[index],
+  }))
+
+  const setSlide = (expIndex, nextIdx) => {
+    setCardSlides((prev) => ({ ...prev, [expIndex]: nextIdx }))
+  }
+
+  useEffect(() => {
+    if (!lightbox) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setLightbox(null)
+      } else if (event.key === 'ArrowRight' && lightbox.images.length > 1) {
+        setLightbox((prev) =>
+          prev
+            ? { ...prev, index: (prev.index + 1) % prev.images.length }
+            : null
+        )
+      } else if (event.key === 'ArrowLeft' && lightbox.images.length > 1) {
+        setLightbox((prev) =>
+          prev
+            ? {
+                ...prev,
+                index:
+                  (prev.index - 1 + prev.images.length) % prev.images.length,
+              }
+            : null
+        )
+      }
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [lightbox])
   
   return (
     <section id="experience" className="experience-section">
@@ -74,24 +105,23 @@ function Experience() {
           className="section-heading experience-heading"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{
             duration: 0.7,
             ease: [0.22, 1, 0.36, 1],
           }}
         >
           <span className="section-label">
-            EXPERIENCE
+            {t.experience.sectionLabel}
           </span>
 
           <h2>
-            Where I've
-            <span> contributed.</span>
+            {t.experience.headingStart}
+            <span>{t.experience.headingEnd}</span>
           </h2>
 
           <p>
-            A collection of professional, academic, and
-            practical experiences that shaped my development.
+            {t.experience.subheading}
           </p>
         </motion.div>
 
@@ -119,8 +149,8 @@ function Experience() {
               }}
 
               viewport={{
-                once: true,
-                margin: '-80px',
+                once: false,
+                amount: 0.15,
               }}
 
               transition={{
@@ -248,17 +278,44 @@ function Experience() {
                 }}
               >
 
-                <div className="experience-image">
+                <div
+                  className="experience-image"
+                  onClick={() =>
+                    setLightbox({
+                      title: `${experience.title} — ${experience.organization}`,
+                      images: experience.images || [experience.image],
+                      index: cardSlides[index] || 0,
+                    })
+                  }
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      setLightbox({
+                        title: `${experience.title} — ${experience.organization}`,
+                        images: experience.images || [experience.image],
+                        index: cardSlides[index] || 0,
+                      })
+                    }
+                  }}
+                >
 
                   <img
-                    src={experience.image}
+                    src={
+                      (experience.images &&
+                        experience.images[cardSlides[index] || 0]) ||
+                      experience.image
+                    }
                     alt={experience.imageAlt}
+                    loading="lazy"
+                    decoding="async"
                   />
 
                   <div className="experience-image-overlay">
 
                     <span>
-                      View Evidence
+                      {t.experience.viewEvidence}
                     </span>
 
                     <FiExternalLink />
@@ -266,6 +323,30 @@ function Experience() {
                   </div>
 
                 </div>
+
+                {experience.images && experience.images.length > 1 && (
+                  <div
+                    className="experience-image-switcher"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    {experience.images.map((_, imgIdx) => (
+                      <button
+                        key={imgIdx}
+                        type="button"
+                        className={`exp-switch-pill ${
+                          (cardSlides[index] || 0) === imgIdx ? 'active' : ''
+                        }`}
+                        onClick={() => setSlide(index, imgIdx)}
+                      >
+                        {imgIdx === 0
+                          ? 'Cover'
+                          : language === 'ID'
+                          ? 'Sertifikat'
+                          : 'Certificate'}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
               </motion.div>
 
@@ -301,7 +382,8 @@ function Experience() {
           }}
 
           viewport={{
-            once: true,
+            once: false,
+            amount: 0.2,
           }}
 
           transition={{
@@ -311,18 +393,98 @@ function Experience() {
         >
 
           <span>
-            More than a job title — every experience is
-            an opportunity to learn, build, and contribute.
+            {t.experience.noteText}
           </span>
 
           <a href="#projects">
-            See what I've built
+            {t.experience.noteLink}
             <FiArrowUpRight />
           </a>
 
         </motion.div>
 
       </div>
+
+      {createPortal(
+        <AnimatePresence>
+          {lightbox && (
+            <motion.div
+              className="exp-lightbox-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setLightbox(null)}
+            >
+              <motion.div
+                className="exp-lightbox-dialog"
+                initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ duration: 0.25 }}
+                onClick={(event) => event.stopPropagation()}
+              >
+                <div className="exp-lightbox-header">
+                  <h4>{lightbox.title}</h4>
+                  <button
+                    type="button"
+                    className="exp-lightbox-close"
+                    onClick={() => setLightbox(null)}
+                    aria-label="Close evidence"
+                  >
+                    <FiX />
+                  </button>
+                </div>
+
+                <div className="exp-lightbox-media">
+                  <img
+                    src={lightbox.images[lightbox.index]}
+                    alt={`${lightbox.title} (${lightbox.index + 1})`}
+                  />
+
+                  {lightbox.images.length > 1 && (
+                    <>
+                      <span className="modal-gallery-counter">
+                        {lightbox.index + 1} / {lightbox.images.length}
+                      </span>
+
+                      <button
+                        type="button"
+                        className="gallery-nav gallery-prev"
+                        onClick={() =>
+                          setLightbox((prev) => ({
+                            ...prev,
+                            index:
+                              (prev.index - 1 + prev.images.length) %
+                              prev.images.length,
+                          }))
+                        }
+                        aria-label="Previous evidence"
+                      >
+                        <FiChevronLeft />
+                      </button>
+
+                      <button
+                        type="button"
+                        className="gallery-nav gallery-next"
+                        onClick={() =>
+                          setLightbox((prev) => ({
+                            ...prev,
+                            index: (prev.index + 1) % prev.images.length,
+                          }))
+                        }
+                        aria-label="Next evidence"
+                      >
+                        <FiChevronRight />
+                      </button>
+                    </>
+                  )}
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   )
 }

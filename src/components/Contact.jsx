@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   FiArrowUpRight,
@@ -5,9 +6,24 @@ import {
   FiGithub,
   FiLinkedin,
   FiMessageCircle,
+  FiCopy,
+  FiCheck,
 } from 'react-icons/fi'
+import { useLanguage } from '../context/useLanguage'
 
 function Contact() {
+  const { t, language } = useLanguage()
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = (event) => {
+    event.preventDefault()
+    event.stopPropagation()
+
+    navigator.clipboard?.writeText('wibi202229@gmail.com')
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
   const contacts = [
     {
       icon: <FiMail />,
@@ -37,7 +53,7 @@ function Contact() {
           className="contact-wrapper"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
 
@@ -53,35 +69,33 @@ function Contact() {
               className="contact-eyebrow"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ delay: 0.15, duration: 0.5 }}
             >
               <div className="contact-eyebrow-icon">
                 <FiMessageCircle />
               </div>
 
-              <span>GET IN TOUCH</span>
+              <span>{t.contact.eyebrow}</span>
             </motion.div>
 
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-              Let's build something
-              <span> meaningful.</span>
+              {t.contact.headingStart}
+              <span>{t.contact.headingEnd}</span>
             </motion.h2>
 
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ delay: 0.3, duration: 0.6 }}
             >
-              I'm open to opportunities, collaborations,
-              and conversations around software development,
-              web technologies, and digital products.
+              {t.contact.description}
             </motion.p>
 
             {/* Contact Cards */}
@@ -111,7 +125,8 @@ function Contact() {
                     y: 0,
                   }}
                   viewport={{
-                    once: true,
+                    once: false,
+                    amount: 0.15,
                   }}
                   transition={{
                     delay: 0.35 + index * 0.1,
@@ -137,9 +152,26 @@ function Contact() {
                     </strong>
                   </div>
 
-                  <FiArrowUpRight
-                    className="contact-arrow"
-                  />
+                  {contact.label === 'Email' ? (
+                    <button
+                      type="button"
+                      className={`contact-copy-btn ${copied ? 'copied' : ''}`}
+                      onClick={handleCopyEmail}
+                      aria-label={language === 'ID' ? 'Salin email' : 'Copy email'}
+                      title={language === 'ID' ? 'Salin email' : 'Copy email'}
+                    >
+                      {copied ? <FiCheck /> : <FiCopy />}
+                      <span>
+                        {copied
+                          ? (language === 'ID' ? 'Disalin' : 'Copied')
+                          : (language === 'ID' ? 'Salin' : 'Copy')}
+                      </span>
+                    </button>
+                  ) : (
+                    <FiArrowUpRight
+                      className="contact-arrow"
+                    />
+                  )}
 
                 </motion.a>
               ))}
@@ -153,15 +185,15 @@ function Contact() {
             className="contact-bottom"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{ delay: 0.65, duration: 0.6 }}
           >
 
             <div className="contact-currently">
-              <span>CURRENTLY</span>
+              <span>{t.contact.currentlyLabel}</span>
 
               <strong>
-                Open to opportunities
+                {t.contact.currentlyStatus}
               </strong>
             </div>
 
@@ -169,7 +201,7 @@ function Contact() {
               <span className="availability-dot"></span>
 
               <span className="availability-text">
-                Available
+                {t.contact.available}
               </span>
             </div>
 

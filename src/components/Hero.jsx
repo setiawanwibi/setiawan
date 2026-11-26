@@ -1,11 +1,91 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'framer-motion'
 import {
   FiArrowUpRight,
   FiDownload,
   FiMapPin
 } from 'react-icons/fi'
+import { useLanguage } from '../context/useLanguage'
 
 function Hero() {
+  const { t } = useLanguage()
+  const [glarePos, setGlarePos] = useState({ x: 50, y: 50, active: false })
+
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
+
+  const dragX = useMotionValue(0)
+  const dragY = useMotionValue(0)
+
+  // Resting distance from strap top anchor (-145px) to ring center (~60px)
+  const REST_LENGTH = 205
+  const STRAP_CSS_HEIGHT = 225
+
+  const strapScaleY = useTransform([dragX, dragY], ([x, y]) => {
+    const dy = Math.max(40, REST_LENGTH + y)
+    const dist = Math.hypot(x, dy)
+    // Keep +28px overlap tucked behind the ring so no gap ever appears
+    return (dist + 28) / STRAP_CSS_HEIGHT
+  })
+
+  const strapRotate = useTransform([dragX, dragY], ([x, y]) => {
+    const dy = Math.max(40, REST_LENGTH + y)
+    return (Math.atan2(-x, dy) * 180) / Math.PI
+  })
+
+  const cardSwing = useTransform(dragX, [-160, 0, 160], [16, 0, -16])
+
+  const handleLanyardDragEnd = (_, info) => {
+    animate(dragX, 0, {
+      type: 'spring',
+      stiffness: 145,
+      damping: 7.5,
+      mass: 1.4,
+      velocity: info.velocity.x * 0.35,
+    })
+    animate(dragY, 0, {
+      type: 'spring',
+      stiffness: 170,
+      damping: 8,
+      mass: 1.35,
+      velocity: info.velocity.y * 0.35,
+    })
+  }
+
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), {
+    stiffness: 220,
+    damping: 22,
+  })
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), {
+    stiffness: 220,
+    damping: 22,
+  })
+
+  const handleCardMouseMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    const px = (event.clientX - rect.left) / rect.width
+    const py = (event.clientY - rect.top) / rect.height
+    mouseX.set(px - 0.5)
+    mouseY.set(py - 0.5)
+    setGlarePos({
+      x: Math.round(px * 100),
+      y: Math.round(py * 100),
+      active: true,
+    })
+  }
+
+  const handleCardMouseLeave = () => {
+    mouseX.set(0)
+    mouseY.set(0)
+    setGlarePos((prev) => ({ ...prev, active: false }))
+  }
+
   return (
     <section id="home" className="hero">
 
@@ -31,14 +111,15 @@ function Hero() {
         <motion.div
           className="hero-content"
           initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{
             duration: 0.8
           }}
         >
 
           <span className="hero-intro">
-            Hi, I'm
+            {t.hero.intro}
           </span>
 
           <h1>
@@ -48,13 +129,11 @@ function Hero() {
           </h1>
 
           <h2>
-            Computer Science Graduate
+            {t.hero.role}
           </h2>
 
           <p className="hero-description">
-            A fresh graduate focused on designing and developing digital
-            solutions with practical functionality, clean interfaces,
-            and thoughtful user experiences.
+            {t.hero.description}
           </p>
 
 
@@ -66,7 +145,7 @@ function Hero() {
               href="#projects"
               className="hero-btn hero-btn-primary"
             >
-              Explore My Project
+              {t.hero.exploreBtn}
               <FiArrowUpRight />
             </a>
 
@@ -76,7 +155,7 @@ function Hero() {
               rel="noopener noreferrer"
               className="hero-btn hero-btn-outline"
             >
-              View Resume
+              {t.hero.resumeBtn}
               <FiDownload />
             </a>
 
@@ -90,7 +169,7 @@ function Hero() {
             <FiMapPin />
 
             <span>
-              Bandar Lampung, Indonesia
+              {t.hero.location}
             </span>
 
           </div>
@@ -108,9 +187,13 @@ function Hero() {
     opacity: 0,
     x: 40
   }}
-  animate={{
+  whileInView={{
     opacity: 1,
     x: 0
+  }}
+  viewport={{
+    once: false,
+    amount: 0.2
   }}
   transition={{
     duration: 0.8,
@@ -124,40 +207,85 @@ function Hero() {
 
     {/* Lanyard strap */}
 
-    <div className="lanyard-strap">
+    <motion.div
+      className="lanyard-strap"
+      style={{
+        x: '-50%',
+        transformOrigin: 'top center',
+        scaleY: strapScaleY,
+        rotate: strapRotate,
+      }}
+    >
 
       <div className="lanyard-fabric"></div>
 
       <div className="lanyard-stitch"></div>
 
-    </div>
+    </motion.div>
 
 
-    {/* Metal connector */}
+    {/* Draggable Hanging Assembly (Ring + Clip + ID Card) */}
 
-    <div className="lanyard-ring"></div>
+    <motion.div
+      className="lanyard-draggable"
+      drag
+      dragElastic={0.45}
+      dragConstraints={{ top: -25, left: -140, right: 140, bottom: 150 }}
+      onDragEnd={handleLanyardDragEnd}
+      style={{
+        x: dragX,
+        y: dragY,
+        rotate: cardSwing,
+        transformOrigin: '50% -24px',
+      }}
+    >
 
-    <div className="lanyard-clip">
+      {/* Metal connector */}
 
-      <div className="clip-highlight"></div>
+      <div className="lanyard-ring"></div>
 
-    </div>
+      <div className="lanyard-clip">
+
+        <div className="clip-highlight"></div>
+
+      </div>
 
 
-    {/* ID Card */}
+      {/* ID Card */}
 
-    <div className="hero-image-wrapper">
+      <motion.div
+        className="hero-image-wrapper"
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: 'preserve-3d',
+        }}
+        onMouseMove={handleCardMouseMove}
+        onMouseLeave={handleCardMouseLeave}
+      >
 
-      <div className="lanyard-hole"></div>
+        <div className="lanyard-hole"></div>
 
-      <div className="card-border"></div>
+        <div className="card-border"></div>
 
-      <img
-        src="/profile.jpg"
-        alt="Muhammad Setiawan Wibisono"
-      />
+        <div
+          className="card-glare"
+          style={{
+            opacity: glarePos.active ? 1 : 0,
+            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.22), transparent 60%)`,
+          }}
+          aria-hidden="true"
+        />
 
-    </div>
+        <img
+          src="/profile.jpg"
+          alt="Muhammad Setiawan Wibisono"
+          draggable={false}
+        />
+
+      </motion.div>
+
+    </motion.div>
 
   </div>
 

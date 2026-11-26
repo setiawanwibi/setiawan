@@ -4,35 +4,13 @@ import {
   FiAward,
   FiArrowUpRight,
 } from 'react-icons/fi'
+import { useLanguage } from '../context/useLanguage'
 
 function Education() {
-  const education = [
-    {
-      period: '2022 — 2026',
-      degree: 'Bachelor of Computer Science',
-      institution: 'Universitas Lampung',
-      detail:
-        'S1 Ilmu Komputer · Fakultas Matematika dan Ilmu Pengetahuan Alam',
-      highlight: 'GPA 3.54 / 4.00',
-      featured: true,
-    },
-    {
-      period: '2019 — 2022',
-      degree: 'Senior High School',
-      institution: 'SMA Negeri 3 Bandar Lampung',
-      detail: 'Bandar Lampung',
-      featured: false,
-    },
-  ]
+  const { t } = useLanguage()
 
-  const academicFocus = [
-    'Web Development',
-    'Software Engineering',
-    'Information Systems',
-    'Database Management',
-    'UI / UX Design',
-    'Computer Science',
-  ]
+  const education = t.education.items
+  const academicFocus = t.education.academicFocusList
 
   return (
     <section id="education" className="education-section">
@@ -51,25 +29,24 @@ function Education() {
             y: 0,
           }}
           viewport={{
-            once: true,
+            once: false,
+            amount: 0.2,
           }}
           transition={{
             duration: 0.6,
           }}
         >
           <span className="section-label">
-            EDUCATION
+            {t.education.sectionLabel}
           </span>
 
           <h2>
-            Where my journey
-            <span> started.</span>
+            {t.education.headingStart}
+            <span>{t.education.headingEnd}</span>
           </h2>
 
           <p>
-            My academic background and the foundation that
-            shaped my interest in technology and software
-            development.
+            {t.education.subheading}
           </p>
         </motion.div>
 
@@ -98,7 +75,8 @@ function Education() {
                   x: 0,
                 }}
                 viewport={{
-                  once: true,
+                  once: false,
+                  amount: 0.15,
                 }}
                 transition={{
                   duration: 0.5,
@@ -117,9 +95,7 @@ function Education() {
                 <div className="education-content">
 
                   <span className="education-level">
-                    {item.featured
-                      ? 'Higher Education'
-                      : 'Formal Education'}
+                    {item.level}
                   </span>
 
                   <h3>
@@ -164,7 +140,8 @@ function Education() {
               x: 0,
             }}
             viewport={{
-              once: true,
+              once: false,
+              amount: 0.15,
             }}
             transition={{
               duration: 0.6,
@@ -176,18 +153,16 @@ function Education() {
             </div>
 
             <span className="section-label">
-              ACADEMIC FOCUS
+              {t.education.sideLabel}
             </span>
 
             <h3>
-              Built a foundation
-              <span> in technology.</span>
+              {t.education.sideTitleStart}
+              <span>{t.education.sideTitleEnd}</span>
             </h3>
 
             <p>
-              My Computer Science education gave me a strong
-              foundation in software development, information
-              systems, databases, and user interface design.
+              {t.education.sideDescription}
             </p>
 
             <div className="academic-focus-list">
@@ -204,7 +179,7 @@ function Education() {
               href="#projects"
               className="education-link"
             >
-              Explore my projects
+              {t.education.sideLink}
               <FiArrowUpRight />
             </a>
 

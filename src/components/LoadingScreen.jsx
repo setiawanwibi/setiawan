@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { useLanguage } from '../context/useLanguage'
 
 function LoadingScreen({ onComplete }) {
+  const { t } = useLanguage()
   const [progress, setProgress] = useState(0)
 
   useEffect(() => {
-    const duration = 2500
+    const duration = 950
     const interval = 20
     const increment = 100 / (duration / interval)
 
@@ -17,8 +19,13 @@ function LoadingScreen({ onComplete }) {
           clearInterval(timer)
 
           setTimeout(() => {
+            try {
+              sessionStorage.setItem('portfolio_loaded', '1')
+            } catch {
+              // ignore storage errors
+            }
             onComplete()
-          }, 350)
+          }, 200)
         }
 
         return next
@@ -108,7 +115,7 @@ function LoadingScreen({ onComplete }) {
             delay: 0.6,
           }}
         >
-          Computer Science Graduate 
+          {t.loading.role}
         </motion.p>
 
       </div>
@@ -119,7 +126,7 @@ function LoadingScreen({ onComplete }) {
       <div className="loading-bottom">
 
         <div className="loading-progress-info">
-          <span>LOADING EXPERIENCE</span>
+          <span>{t.loading.loadingExp}</span>
 
           <span>
             {Math.floor(progress)
@@ -148,7 +155,7 @@ function LoadingScreen({ onComplete }) {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
           >
-            BUILDING IDEAS INTO DIGITAL SOLUTIONS.
+            {t.loading.status}
           </motion.span>
 
           <span>01 / 01</span>

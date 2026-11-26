@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 
 import Navbar from './components/Navbar'
@@ -13,9 +13,30 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 import LoadingScreen from './components/LoadingScreen'
+import AmbientBackground from './components/AmbientBackground'
+import CommandPalette from './components/CommandPalette'
 
 function App() {
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => {
+    try {
+      return !sessionStorage.getItem('portfolio_loaded')
+    } catch {
+      return true
+    }
+  })
+  const [cmdOpen, setCmdOpen] = useState(false)
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setCmdOpen((prev) => !prev)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   return (
     <div className="app">
@@ -31,9 +52,20 @@ function App() {
       </AnimatePresence>
 
 
+      {/* Ambient Background */}
+
+      <AmbientBackground />
+
+      {/* Command Palette (Ctrl+K / Cmd+K) */}
+
+      <CommandPalette
+        isOpen={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+      />
+
       {/* Portfolio */}
 
-      <Navbar />
+      <Navbar onOpenCommand={() => setCmdOpen(true)} />
 
       <main>
         <Hero />

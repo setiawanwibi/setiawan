@@ -13,14 +13,14 @@ import {
   FiSend,
   FiLayers,
 } from 'react-icons/fi'
+import { useLanguage } from '../context/useLanguage'
 
 function Skills() {
-  const skillGroups = [
+  const { t } = useLanguage()
+
+  const skillCategories = [
     {
       icon: <FiCode />,
-      title: 'Development',
-      description:
-        'Technologies I use to build responsive and functional web applications.',
       skills: [
         {
           name: 'JavaScript',
@@ -52,9 +52,6 @@ function Skills() {
 
     {
       icon: <FiDatabase />,
-      title: 'Backend & Database',
-      description:
-        'Tools and technologies for developing application logic and managing data.',
       skills: [
         {
           name: 'PHP',
@@ -86,9 +83,6 @@ function Skills() {
 
     {
       icon: <FiPenTool />,
-      title: 'UI / UX & Design',
-      description:
-        'Design tools I use to translate ideas into clear and user-friendly interfaces.',
       skills: [
         {
           name: 'Figma',
@@ -115,9 +109,6 @@ function Skills() {
 
     {
       icon: <FiTool />,
-      title: 'Tools & Workflow',
-      description:
-        'Tools that support my development workflow and project collaboration.',
       skills: [
         {
           name: 'Git',
@@ -148,15 +139,13 @@ function Skills() {
     },
   ]
 
-  const softSkills = [
-    'Problem Solving',
-    'Communication',
-    'Teamwork',
-    'Adaptability',
-    'Time Management',
-    'Creativity',
-    'Continuous Learning',
-  ]
+  const skillGroups = skillCategories.map((category, index) => ({
+    ...category,
+    title: t.skills.groups[index]?.title || '',
+    description: t.skills.groups[index]?.description || '',
+  }))
+
+  const softSkills = t.skills.softSkills
 
   return (
     <section id="skills" className="skills-section">
@@ -174,25 +163,24 @@ function Skills() {
             y: 0,
           }}
           viewport={{
-            once: true,
+            once: false,
+            amount: 0.2,
           }}
           transition={{
             duration: 0.6,
           }}
         >
           <span className="section-label">
-            EXPERTISE
+            {t.skills.sectionLabel}
           </span>
 
           <h2>
-            Tools I use to
-            <span> build.</span>
+            {t.skills.headingStart}
+            <span>{t.skills.headingEnd}</span>
           </h2>
 
           <p>
-            A practical set of technologies, tools, and
-            skills I've developed through academic,
-            professional, and personal projects.
+            {t.skills.subheading}
           </p>
         </motion.div>
 
@@ -213,8 +201,8 @@ function Skills() {
                 y: 0,
               }}
               viewport={{
-                once: true,
-                amount: 0.2,
+                once: false,
+                amount: 0.15,
               }}
               transition={{
                 duration: 0.55,
@@ -307,8 +295,8 @@ function Skills() {
             y: 0,
           }}
           viewport={{
-            once: true,
-            amount: 0.2,
+            once: false,
+            amount: 0.15,
           }}
           transition={{
             duration: 0.6,
@@ -335,11 +323,11 @@ function Skills() {
 
             <div>
               <span>
-                BEYOND TECHNICAL SKILLS
+                {t.skills.beyondLabel}
               </span>
 
               <h3>
-                How I work
+                {t.skills.howIWork}
               </h3>
             </div>
 
@@ -361,7 +349,8 @@ function Skills() {
                   scale: 1,
                 }}
                 viewport={{
-                  once: true,
+                  once: false,
+                  amount: 0.15,
                 }}
                 transition={{
                   duration: 0.35,
