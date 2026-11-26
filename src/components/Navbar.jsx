@@ -83,7 +83,31 @@ function Navbar({ onOpenCommand }) {
   // ================================
 
   const toggleTheme = () => {
-    setIsLight(prev => !prev)
+    setIsLight((prev) => {
+      const next = !prev
+      window.dispatchEvent(
+        new CustomEvent('dynamic-island', {
+          detail: {
+            icon: next ? '☀' : '🌙',
+            text: next ? 'Light Mode' : 'Dark Mode',
+          },
+        })
+      )
+      return next
+    })
+  }
+
+  const handleLanguageToggle = () => {
+    const nextLang = language === 'ID' ? 'EN' : 'ID'
+    toggleLanguage()
+    window.dispatchEvent(
+      new CustomEvent('dynamic-island', {
+        detail: {
+          icon: '🌐',
+          text: nextLang === 'ID' ? 'Bahasa Indonesia' : 'English',
+        },
+      })
+    )
   }
 
   const toggleMenu = () => {
@@ -198,7 +222,7 @@ function Navbar({ onOpenCommand }) {
           <button
             type="button"
             className="lang-toggle"
-            onClick={toggleLanguage}
+            onClick={handleLanguageToggle}
             aria-label={t.navbar.langSwitchTitle}
             title={t.navbar.langSwitchTitle}
           >
@@ -441,7 +465,7 @@ function Navbar({ onOpenCommand }) {
             <button
               type="button"
               className="lang-toggle"
-              onClick={toggleLanguage}
+              onClick={handleLanguageToggle}
               aria-label={t.navbar.langSwitchTitle}
               title={t.navbar.langSwitchTitle}
             >
@@ -479,6 +503,8 @@ function Navbar({ onOpenCommand }) {
           </div>
 
         </div>
+
+        <div className="ios-home-indicator" aria-hidden="true" />
 
       </aside>
 

@@ -1682,6 +1682,63 @@ html.light .mobile-sidebar-menu a.active {
 }
 
 /* =========================================================
+   iOS DYNAMIC ISLAND TOAST & HOME INDICATOR
+========================================================= */
+
+.dynamic-island-anchor {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  pointer-events: none;
+}
+
+.dynamic-island-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(5, 8, 16, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: saturate(200%) blur(24px);
+  -webkit-backdrop-filter: saturate(200%) blur(24px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dynamic-island-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.22);
+  color: #60a5fa;
+  font-size: 11px;
+}
+
+.ios-home-indicator {
+  width: 116px;
+  height: 4px;
+  margin: 14px auto 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  flex-shrink: 0;
+}
+
+html.light .ios-home-indicator {
+  background: rgba(15, 23, 42, 0.18);
+}
+
+/* =========================================================
    LIGHT MODE — LOGO
 ========================================================= */
 

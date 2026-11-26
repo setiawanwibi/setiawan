@@ -15,6 +15,7 @@ import Footer from './components/Footer'
 import LoadingScreen from './components/LoadingScreen'
 import AmbientBackground from './components/AmbientBackground'
 import CommandPalette from './components/CommandPalette'
+import DynamicIsland from './components/DynamicIsland'
 
 function App() {
   const [loading, setLoading] = useState(() => {
@@ -55,6 +56,10 @@ function App() {
       {/* Ambient Background */}
 
       <AmbientBackground />
+
+      {/* Dynamic Island Notification */}
+
+      <DynamicIsland />
 
       {/* Command Palette (Ctrl+K / Cmd+K) */}
 

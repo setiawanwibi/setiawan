@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -24,6 +24,7 @@ function Experience() {
   const [cardSlides, setCardSlides] = useState({})
   const [lightbox, setLightbox] = useState(null)
   const [isLightboxExpanded, setIsLightboxExpanded] = useState(false)
+  const touchStartX = useRef(null)
 
   const experienceAssets = [
     {
@@ -476,7 +477,35 @@ function Experience() {
                   </button>
                 </div>
 
-                <div className="exp-lightbox-media">
+                <div
+                  className="exp-lightbox-media"
+                  onTouchStart={(event) => {
+                    touchStartX.current = event.touches[0].clientX
+                  }}
+                  onTouchEnd={(event) => {
+                    if (
+                      touchStartX.current === null ||
+                      lightbox.images.length <= 1
+                    ) {
+                      return
+                    }
+                    const dx = event.changedTouches[0].clientX - touchStartX.current
+                    touchStartX.current = null
+                    if (Math.abs(dx) < 42) return
+                    setLightbox((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            index:
+                              dx < 0
+                                ? (prev.index + 1) % prev.images.length
+                                : (prev.index - 1 + prev.images.length) %
+                                  prev.images.length,
+                          }
+                        : null
+                    )
+                  }}
+                >
                   <img
                     src={lightbox.images[lightbox.index]}
                     alt={`${lightbox.title} (${lightbox.index + 1})`}

@@ -21,6 +21,17 @@ function Contact() {
 
     navigator.clipboard?.writeText('wibi202229@gmail.com')
     setCopied(true)
+    window.dispatchEvent(
+      new CustomEvent('dynamic-island', {
+        detail: {
+          icon: '✓',
+          text:
+            language === 'ID'
+              ? 'Email disalin ke clipboard'
+              : 'Email copied to clipboard',
+        },
+      })
+    )
     setTimeout(() => setCopied(false), 2000)
   }
 

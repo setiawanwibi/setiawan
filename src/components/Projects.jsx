@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -305,6 +305,7 @@ function Projects() {
   const [activeImage, setActiveImage] = useState(0)
   const [filter, setFilter] = useState('All')
   const [isModalExpanded, setIsModalExpanded] = useState(false)
+  const touchStartX = useRef(null)
 
   const projects = baseProjects.map((base) => {
     const itemT = t.projects.items[base.id] || {}
@@ -992,7 +993,28 @@ function Projects() {
 
               <div className="modal-project-gallery">
 
-                <div className="modal-gallery-main">
+                <div
+                  className="modal-gallery-main"
+                  onTouchStart={(event) => {
+                    touchStartX.current = event.touches[0].clientX
+                  }}
+                  onTouchEnd={(event) => {
+                    if (
+                      touchStartX.current === null ||
+                      currentModalProject.images.length <= 1
+                    ) {
+                      return
+                    }
+                    const dx = event.changedTouches[0].clientX - touchStartX.current
+                    touchStartX.current = null
+                    if (Math.abs(dx) < 42) return
+                    if (dx < 0) {
+                      nextImage(event)
+                    } else {
+                      previousImage(event)
+                    }
+                  }}
+                >
 
                   <img
                     src={
