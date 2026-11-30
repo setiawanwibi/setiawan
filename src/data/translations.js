@@ -377,7 +377,7 @@ export const translations = {
       deployed: 'Deployed on Vercel',
     },
     loading: {
-      role: 'Computer Science Graduate',
+      role: 'Full-Stack Developer & UI/UX Designer',
       loadingExp: 'LOADING EXPERIENCE',
       status: 'BUILDING IDEAS INTO DIGITAL SOLUTIONS.',
     },
@@ -761,7 +761,7 @@ export const translations = {
       deployed: 'Dideploy di Vercel',
     },
     loading: {
-      role: 'Lulusan Ilmu Komputer',
+      role: 'Full-Stack Developer & UI/UX Designer',
       loadingExp: 'MEMUAT PENGALAMAN',
       status: 'MENGUBAH IDE MENJADI SOLUSI DIGITAL.',
     },

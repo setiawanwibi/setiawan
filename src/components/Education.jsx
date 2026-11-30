@@ -5,6 +5,7 @@ import {
   FiArrowUpRight,
 } from 'react-icons/fi'
 import { useLanguage } from '../context/useLanguage'
+import WordReveal from './WordReveal'
 
 function Education() {
   const { t } = useLanguage()
@@ -41,8 +42,10 @@ function Education() {
           </span>
 
           <h2>
-            {t.education.headingStart}
-            <span>{t.education.headingEnd}</span>
+            <WordReveal
+              startText={t.education.headingStart}
+              endText={t.education.headingEnd}
+            />
           </h2>
 
           <p>
@@ -69,18 +72,26 @@ function Education() {
                 initial={{
                   opacity: 0,
                   x: -30,
+                  scale: 0.97,
                 }}
                 whileInView={{
                   opacity: 1,
                   x: 0,
+                  scale: 1,
                 }}
                 viewport={{
                   once: false,
                   amount: 0.15,
                 }}
+                whileHover={{
+                  y: -5,
+                  scale: 1.01,
+                  transition: { type: 'spring', stiffness: 320, damping: 22 },
+                }}
                 transition={{
                   duration: 0.5,
                   delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
               >
 
@@ -134,17 +145,25 @@ function Education() {
             initial={{
               opacity: 0,
               x: 30,
+              scale: 0.97,
             }}
             whileInView={{
               opacity: 1,
               x: 0,
+              scale: 1,
             }}
             viewport={{
               once: false,
               amount: 0.15,
             }}
+            whileHover={{
+              y: -6,
+              scale: 1.01,
+              transition: { type: 'spring', stiffness: 320, damping: 22 },
+            }}
             transition={{
               duration: 0.6,
+              ease: [0.22, 1, 0.36, 1],
             }}
           >
 

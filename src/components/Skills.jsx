@@ -14,6 +14,7 @@ import {
   FiLayers,
 } from 'react-icons/fi'
 import { useLanguage } from '../context/useLanguage'
+import WordReveal from './WordReveal'
 
 function Skills() {
   const { t } = useLanguage()
@@ -175,8 +176,10 @@ function Skills() {
           </span>
 
           <h2>
-            {t.skills.headingStart}
-            <span>{t.skills.headingEnd}</span>
+            <WordReveal
+              startText={t.skills.headingStart}
+              endText={t.skills.headingEnd}
+            />
           </h2>
 
           <p>
@@ -195,14 +198,21 @@ function Skills() {
               initial={{
                 opacity: 0,
                 y: 30,
+                scale: 0.97,
               }}
               whileInView={{
                 opacity: 1,
                 y: 0,
+                scale: 1,
               }}
               viewport={{
                 once: false,
                 amount: 0.15,
+              }}
+              whileHover={{
+                y: -8,
+                scale: 1.015,
+                transition: { type: 'spring', stiffness: 320, damping: 22 },
               }}
               transition={{
                 duration: 0.55,

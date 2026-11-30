@@ -10,6 +10,7 @@ import {
   FiChevronRight,
 } from 'react-icons/fi'
 import { useLanguage } from '../context/useLanguage'
+import WordReveal from './WordReveal'
 
 // ================================
 // LIMSKU (BBPOM)
@@ -480,8 +481,10 @@ function Projects() {
           </span>
 
           <h2>
-            {t.projects.headingStart}
-            <span>{t.projects.headingEnd}</span>
+            <WordReveal
+              startText={t.projects.headingStart}
+              endText={t.projects.headingEnd}
+            />
           </h2>
 
           <p>

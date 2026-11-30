@@ -7,6 +7,7 @@ import {
   FiArrowUpRight,
 } from 'react-icons/fi'
 import { useLanguage } from '../context/useLanguage'
+import WordReveal from './WordReveal'
 
 function Profile() {
   const { t } = useLanguage()
@@ -40,8 +41,10 @@ function Profile() {
           </span>
 
           <h2>
-            {t.profile.headingStart}
-            <span>{t.profile.headingEnd}</span>
+            <WordReveal
+              startText={t.profile.headingStart}
+              endText={t.profile.headingEnd}
+            />
           </h2>
 
           <p>
@@ -96,19 +99,34 @@ function Profile() {
             transition={{ duration: 0.7 }}
           >
 
-            <div className="stat-card">
+            <motion.div
+              className="stat-card"
+              whileHover={{ y: -6, scale: 1.015 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            >
               <span>{t.profile.stats.graduatedLabel}</span>
               <strong>{t.profile.stats.graduatedYear}</strong>
               <small>{t.profile.stats.graduatedMajor}</small>
-            </div>
+            </motion.div>
 
-            <div className="stat-card">
+            <motion.div
+              className="stat-card"
+              whileHover={{ y: -6, scale: 1.015 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            >
               <span>{t.profile.stats.academicLabel}</span>
               <strong>{t.profile.stats.academicGpa}</strong>
               <small>{t.profile.stats.academicScale}</small>
-            </div>
+            </motion.div>
 
-            <div className="stat-card stat-card-wide">
+            <motion.div
+              className="stat-card stat-card-wide"
+              whileHover={{ y: -6, scale: 1.015 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            >
               <span>{t.profile.stats.educationLabel}</span>
               <strong>
                 {t.profile.stats.educationSchool}
@@ -116,7 +134,7 @@ function Profile() {
               <small>
                 {t.profile.stats.educationDept}
               </small>
-            </div>
+            </motion.div>
 
           </motion.div>
 
@@ -147,12 +165,19 @@ function Profile() {
             <motion.div
               className="focus-card"
               key={item.title}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 26, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: false, amount: 0.15 }}
+              whileHover={{
+                y: -8,
+                scale: 1.015,
+                transition: { type: 'spring', stiffness: 320, damping: 22 },
+              }}
+              whileTap={{ scale: 0.985 }}
               transition={{
                 duration: 0.5,
                 delay: index * 0.08,
+                ease: [0.22, 1, 0.36, 1],
               }}
             >
               <div className="focus-icon">

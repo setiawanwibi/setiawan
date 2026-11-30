@@ -10,6 +10,7 @@ import {
   FiCheck,
 } from 'react-icons/fi'
 import { useLanguage } from '../context/useLanguage'
+import WordReveal from './WordReveal'
 
 function Contact() {
   const { t, language } = useLanguage()
@@ -108,8 +109,10 @@ function Contact() {
               viewport={{ once: false, amount: 0.2 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-              {t.contact.headingStart}
-              <span>{t.contact.headingEnd}</span>
+              <WordReveal
+                startText={t.contact.headingStart}
+                endText={t.contact.headingEnd}
+              />
             </motion.h2>
 
             <motion.p

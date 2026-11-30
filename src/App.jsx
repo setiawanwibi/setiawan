@@ -1,30 +1,25 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Profile from './components/Profile'
-import Education from './components/Education'
-import Experience from './components/Experience'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-// import Certifications from './components/Certifications'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
 
 import LoadingScreen from './components/LoadingScreen'
 import AmbientBackground from './components/AmbientBackground'
 import CommandPalette from './components/CommandPalette'
 import DynamicIsland from './components/DynamicIsland'
+import AmbientAudio from './components/AmbientAudio'
+
+const Education = lazy(() => import('./components/Education'))
+const Experience = lazy(() => import('./components/Experience'))
+const Projects = lazy(() => import('./components/Projects'))
+const Skills = lazy(() => import('./components/Skills'))
+const Contact = lazy(() => import('./components/Contact'))
+const Footer = lazy(() => import('./components/Footer'))
 
 function App() {
-  const [loading, setLoading] = useState(() => {
-    try {
-      return !sessionStorage.getItem('portfolio_loaded')
-    } catch {
-      return true
-    }
-  })
+  const [loading, setLoading] = useState(true)
   const [cmdOpen, setCmdOpen] = useState(false)
 
   useEffect(() => {
@@ -61,6 +56,10 @@ function App() {
 
       <DynamicIsland />
 
+      {/* Ambient Background Sound */}
+
+      <AmbientAudio />
+
       {/* Command Palette (Ctrl+K / Cmd+K) */}
 
       <CommandPalette
@@ -75,12 +74,14 @@ function App() {
       <main>
         <Hero />
         <Profile />
-        <Education />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Contact />
-        <Footer />
+        <Suspense fallback={null}>
+          <Education />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Contact />
+          <Footer />
+        </Suspense>
       </main>
 
     </div>

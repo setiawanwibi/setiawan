@@ -1,169 +1,52 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../context/useLanguage'
 
 function LoadingScreen({ onComplete }) {
   const { t } = useLanguage()
-  const [progress, setProgress] = useState(0)
 
   useEffect(() => {
-    const duration = 950
-    const interval = 20
-    const increment = 100 / (duration / interval)
+    const timer = setTimeout(() => {
+      onComplete()
+    }, 1150)
 
-    const timer = setInterval(() => {
-      setProgress((current) => {
-        const next = Math.min(current + increment, 100)
-
-        if (next >= 100) {
-          clearInterval(timer)
-
-          setTimeout(() => {
-            try {
-              sessionStorage.setItem('portfolio_loaded', '1')
-            } catch {
-              // ignore storage errors
-            }
-            onComplete()
-          }, 200)
-        }
-
-        return next
-      })
-    }, interval)
-
-    return () => clearInterval(timer)
+    return () => clearTimeout(timer)
   }, [onComplete])
 
   return (
     <motion.div
-      className="loading-screen"
+      className="loading-screen intro-tech"
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
-        y: '-100%',
+        y: -28,
       }}
       transition={{
-        duration: 0.7,
-        ease: [0.76, 0, 0.24, 1],
+        duration: 0.45,
+        ease: [0.32, 0.72, 0, 1],
       }}
     >
-
-      {/* Top Label */}
-
-      <div className="loading-top">
-        <span>PORTFOLIO</span>
-        <span>2026</span>
-      </div>
-
-
-      {/* Center */}
-
-      <div className="loading-center">
-
-        <motion.div
-          className="loading-image"
-          initial={{
-            opacity: 0,
-            scale: 0.8,
-          }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-          }}
-          transition={{
-            duration: 0.7,
-            delay: 0.15,
-          }}
-        >
-          <img
-            src="/profile.jpg"
-            alt="Setiawan Wibisono"
-          />
-        </motion.div>
-
-
-        <motion.h1
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.6,
-            delay: 0.45,
-          }}
-        >
-          Muhammad Setiawan
-          <span> Wibisono.</span>
-        </motion.h1>
-
-
-        <motion.p
-          className="loading-role"
-          initial={{
-            opacity: 0,
-          }}
-          animate={{
-            opacity: 1,
-          }}
-          transition={{
-            duration: 0.6,
-            delay: 0.6,
-          }}
-        >
-          {t.loading.role}
-        </motion.p>
-
-      </div>
-
-
-      {/* Bottom */}
-
-      <div className="loading-bottom">
-
-        <div className="loading-progress-info">
-          <span>{t.loading.loadingExp}</span>
-
-          <span>
-            {Math.floor(progress)
-              .toString()
-              .padStart(2, '0')}
-            %
-          </span>
+      <motion.div
+        className="intro-tech-center"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="intro-tech-wordmark">
+          Setiawan<span>.</span>
         </div>
 
+        <p className="intro-tech-role">{t.loading.role}</p>
 
-        <div className="loading-progress">
+        <div className="intro-tech-bar" aria-hidden="true">
           <motion.div
-            className="loading-progress-bar"
-            style={{
-              width: `${progress}%`,
-            }}
+            className="intro-tech-bar-fill"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
           />
         </div>
-
-
-        <div className="loading-footer">
-
-          <motion.span
-            className="loading-status"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-          >
-            {t.loading.status}
-          </motion.span>
-
-          <span>01 / 01</span>
-
-        </div>
-
-      </div>
-
+      </motion.div>
     </motion.div>
   )
 }

@@ -12,6 +12,7 @@ import {
   FiX,
 } from 'react-icons/fi'
 import { useLanguage } from '../context/useLanguage'
+import WordReveal from './WordReveal'
 
 import bbpomImg from '../assets/experience/bbpom.jpg'
 import sertifikatmulmed from '../assets/experience/sertifikatmulmed.png'
@@ -118,8 +119,10 @@ function Experience() {
           </span>
 
           <h2>
-            {t.experience.headingStart}
-            <span>{t.experience.headingEnd}</span>
+            <WordReveal
+              startText={t.experience.headingStart}
+              endText={t.experience.headingEnd}
+            />
           </h2>
 
           <p>
@@ -142,12 +145,14 @@ function Experience() {
 
               initial={{
                 opacity: 0,
-                y: 40,
+                y: 36,
+                scale: 0.97,
               }}
 
               whileInView={{
                 opacity: 1,
                 y: 0,
+                scale: 1,
               }}
 
               viewport={{
@@ -155,9 +160,15 @@ function Experience() {
                 amount: 0.15,
               }}
 
+              whileHover={{
+                y: -7,
+                scale: 1.01,
+                transition: { type: 'spring', stiffness: 300, damping: 22 },
+              }}
+
               transition={{
-                duration: 0.65,
-                delay: index * 0.12,
+                duration: 0.6,
+                delay: Math.min(index * 0.1, 0.28),
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
