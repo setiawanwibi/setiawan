@@ -15,11 +15,21 @@ import WordReveal from './WordReveal'
 // ================================
 // LIMSKU (BBPOM)
 // ================================
-import limskuCover from '../assets/projects/limsku/limskucover.png'
+import limskuCover from '../assets/projects/limsku/limskucover.jpg'
 import limsku1 from '../assets/projects/limsku/limsku1.png'
 import limsku2 from '../assets/projects/limsku/limsku2.png'
 import limsku3 from '../assets/projects/limsku/limsku3.png'
 import limsku4 from '../assets/projects/limsku/limsku4.png'
+import limsku5 from '../assets/projects/limsku/limsku5.png'
+import limsku6 from '../assets/projects/limsku/limsku6.png'
+
+// ================================
+// TABIK PUN (BBPOM)
+// ================================
+import tabikpunCover from '../assets/projects/tabikpun/cover.jpg'
+import tabikpunHome from '../assets/projects/tabikpun/home.jpg'
+import tabikpunRenlak from '../assets/projects/tabikpun/renlak.jpg'
+import tabikpunSarprodOba from '../assets/projects/tabikpun/sarprod-oba.jpg'
 
 // ================================
 // PLN FUEL
@@ -120,6 +130,8 @@ export const baseProjects = [
       limsku2,
       limsku3,
       limsku4,
+      limsku5,
+      limsku6,
     ],
     technologies: [
       'CodeIgniter 3',
@@ -134,8 +146,30 @@ export const baseProjects = [
     year: '2026',
   },
   {
-    id: 1,
+    id: 10,
     number: '02',
+    systemName: 'TABIK PUN',
+    cover: tabikpunCover,
+    images: [
+      tabikpunCover,
+      tabikpunHome,
+      tabikpunRenlak,
+      tabikpunSarprodOba,
+    ],
+    technologies: [
+      'CodeIgniter 3',
+      'PHP 8.2',
+      'MySQL / MariaDB',
+      'Bootstrap 5.3',
+      'JavaScript',
+      'CSS3',
+    ],
+    year: '2026',
+    webAccess: 'https://bpomlampung.net/tabikpun/',
+  },
+  {
+    id: 1,
+    number: '03',
     systemName: 'SIPER BBM',
     cover: plnFuelCover,
     images: [
@@ -150,7 +184,7 @@ export const baseProjects = [
   },
   {
     id: 2,
-    number: '03',
+    number: '04',
     systemName: 'SIGAP PLN',
     cover: plnFieldCover,
     images: [
@@ -164,7 +198,7 @@ export const baseProjects = [
   },
   {
     id: 6,
-    number: '04',
+    number: '05',
     systemName: 'Griya Kost',
     cover: griyaKostCover,
     images: [
@@ -197,7 +231,7 @@ export const baseProjects = [
   },
   {
     id: 8,
-    number: '05',
+    number: '06',
     systemName: 'KALIST',
     cover: kalistCover,
     images: [
@@ -225,7 +259,7 @@ export const baseProjects = [
   },
   {
     id: 7,
-    number: '06',
+    number: '07',
     systemName: 'KAJOE VILLA',
     cover: kajoeVillaCover,
     images: [
@@ -253,7 +287,7 @@ export const baseProjects = [
   },
   {
     id: 3,
-    number: '07',
+    number: '08',
     systemName: 'Golearn',
     cover: goLearnGambar1,
     images: [
@@ -271,7 +305,7 @@ export const baseProjects = [
   },
   {
     id: 4,
-    number: '08',
+    number: '09',
     systemName: 'Savorhouse',
     cover: savorhouseCover,
     images: [
@@ -289,7 +323,7 @@ export const baseProjects = [
   },
   {
     id: 5,
-    number: '09',
+    number: '10',
     systemName: 'GadgetHub',
     cover: gadgetHubCover,
     images: [gadgetHubDesign],

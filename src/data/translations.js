@@ -220,6 +220,23 @@ export const translations = {
               'Centralized end-to-end testing workflows across Drugs, Food, Cosmetics, and Supplements with full traceability and audit trails.',
           },
         },
+        10: {
+          category: 'Web Development',
+          title: 'Inspection Evidence & Centralized Storage Portal — BBPOM',
+          shortDescription:
+            'An internal portal for Balai Besar POM Bandar Lampung serving as a centralized hub for Google Spreadsheet links covering inspection, supervision, and program documentation.',
+          description:
+            'TABIK PUN (Catatan Bukti Inspeksi & Penyimpanan Unik) is an internal web portal built for Balai Besar POM di Bandar Lampung to centralize access and storage of Google Spreadsheet links containing inspection data, supervision, examinations, and activity documentation organized by category and work program. Designed with CodeIgniter 3 (MVC) on PHP 8.2, MySQL/MariaDB, Bootstrap 5.3, and custom CSS variables with full light/dark mode support.',
+          role: 'Full-Stack Developer',
+          caseStudy: {
+            problem:
+              'Inspection spreadsheets, supervision records, and work-program links were scattered across teams, making retrieval slow and disorganized.',
+            architecture:
+              'CodeIgniter 3 MVC backend on PHP 8.2 + MySQL/MariaDB with categorized menus, admin dashboard, and Bootstrap 5.3 + custom CSS variables for light/dark themes.',
+            impact:
+              'Unified inspection evidence, planning documents (Renlak), and activity documentation into one structured internal portal.',
+          },
+        },
         1: {
           category: 'Web Development',
           title: 'PLN Fuel Monitoring & Efficiency Analysis System',
@@ -602,6 +619,23 @@ export const translations = {
               'MVC CodeIgniter 3 + MySQL dengan kontrol akses berbasis peran, penguncian sampel saat diklaim, proteksi direktori TTD/cap, serta generator PDF COA otomatis.',
             impact:
               'Menyatukan alur pengujian Obat, Pangan, Kosmetik, dan Suplemen dalam satu sistem terpusat dengan jejak audit lengkap.',
+          },
+        },
+        10: {
+          category: 'Web Development',
+          title: 'Catatan Bukti Inspeksi & Penyimpanan Unik — BBPOM',
+          shortDescription:
+            'Portal internal Balai Besar POM Bandar Lampung sebagai pusat penyimpanan dan akses tautan Google Spreadsheet data inspeksi, pengawasan, pemeriksaan, dan dokumentasi kegiatan.',
+          description:
+            'TABIK PUN (Catatan Bukti Inspeksi & Penyimpanan Unik) adalah portal internal Balai Besar POM di Bandar Lampung yang berfungsi sebagai pusat penyimpanan dan akses tautan Google Spreadsheet berisi data inspeksi, pengawasan, pemeriksaan, serta dokumentasi kegiatan berdasarkan kategori dan program kerja. Dibangun dengan arsitektur MVC CodeIgniter 3 (PHP 8.2), MySQL/MariaDB, Bootstrap 5.3, dan CSS variables dengan dukungan tema terang/gelap.',
+          role: 'Full-Stack Developer',
+          caseStudy: {
+            problem:
+              'Tautan Google Spreadsheet inspeksi, pengawasan, dan dokumen program kerja tersebar di berbagai divisi sehingga sulit ditelusuri.',
+            architecture:
+              'Backend MVC CodeIgniter 3 (PHP 8.2) + MySQL/MariaDB dengan navigasi kategori program kerja, Admin Dashboard, serta antarmuka Bootstrap 5.3 + dukungan light/dark mode.',
+            impact:
+              'Menyatukan akses bukti inspeksi, dokumen perencanaan (Renlak), dan dokumentasi kegiatan BBPOM dalam satu portal terstruktur.',
           },
         },
         1: {
